@@ -7,7 +7,7 @@ The following has changed since the last release (v0.1.0):
 
 :warning: *Warning*: Minor changes to API and procedure names:
 
-- [x] API changes for 2D regression slope to avoid ambiguity: `fsml_trend` => `fsml_slope`. Docs are updated accordingly. ([2659da3](https://github.com/sebastian-mutz/fsml/commit/2659da31312f99ccc1ff927c041bd0f1b51826d5)) [contributed by @sebastian-mutz]
+- [x] API changes for 2D regression slope to avoid ambiguity: `fsml_trend` => `fsml_slope`. Docs are updated accordingly. ([2659da3](https://github.com/sebastian-mutz/fsml/commit/2659da31312f99ccc1ff927c041bd0f1b51826d5), [75e895d](https://github.com/sebastian-mutz/fsml/commit/75e895d3f4a78bfb40101993f762253bc620816b)) [contributed by @sebastian-mutz]
 
 
 ### Bug Fixes

@@ -209,7 +209,7 @@ The result is a scalar and the same type as `x` and `y`.
 
 ### Description
 The procedure computes the Spearman rank correlation coefficient (SCC).
-The procedure gets the ranks of cectors `x` and `y`, then
+The procedure gets the ranks of vectors `x` and `y`, then
 calculates the Pearson correlation coefficient on these ranks.
 
 Vectors `x` and `y` must be the same size.
