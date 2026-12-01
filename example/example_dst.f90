@@ -218,4 +218,30 @@ program example_dst
 
   print*
 
+  ! ---- Multivariate Normal Distribution
+
+  print*, "> multivariate normal distribution"
+
+  ! Multivariate normal pdf with x=[0,0], and standard mu=[0,0] and sigma=I
+  print*, fsml_mvnorm_pdf([0.0_wp, 0.0_wp])
+  ! 0.15915494309189535
+
+  ! Multivariate normal pdf with x=[2,2], mu=[1,-1] and sigma=diag(4,9)
+  print*, fsml_mvnorm_pdf([2.0_wp, 2.0_wp], &
+                          mu=[1.0_wp, -1.0_wp], &
+                          sigma=reshape([4.0_wp, 0.0_wp, 0.0_wp, 9.0_wp], [2,2]))
+  ! 1.4198250365871079E-002
+
+  ! Multivariate normal cdf with x=[0,0], and standard mu=[0,0] and sigma=I
+  print*, fsml_mvnorm_cdf([0.0_wp, 0.0_wp])
+  ! 0.25000000000000000
+
+  ! Multivariate normal cdf with x=[1,1], mu=[0,0] and sigma=I
+  print*, fsml_mvnorm_cdf([1.0_wp, 1.0_wp], &
+                          mu=[0.0_wp, 0.0_wp], &
+                          sigma=reshape([1.0_wp, 0.0_wp, 0.0_wp, 1.0_wp], [2,2]))
+  ! 0.70786098173662027
+
+  print*
+
 end program example_dst

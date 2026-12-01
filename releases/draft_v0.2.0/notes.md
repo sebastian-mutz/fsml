@@ -29,6 +29,7 @@ The following has changed since the last release (v0.1.0):
 #### DST module
 - [x] Added logistic distribution PDF, CDF, and PPF. ([3f81edb](https://github.com/sebastian-mutz/fsml/commit/3f81edb9e9ecfe48a34a2d4a75115fb909d9cccc), [3ae5c64](https://github.com/sebastian-mutz/fsml/commit/3ae5c6413967e13ff11495414b4d83f26f103453), [a287f34](https://github.com/sebastian-mutz/fsml/commit/a287f34ca90b05c863bb840351e641e5f36cab02), [080bf3b](https://github.com/sebastian-mutz/fsml/commit/080bf3b2f8cc6da3158bcdc05418d3c9792835c7)) [contributed by @sebastian-mutz]
 - [x] Added log-logistic distribution PDF, CDF, and PPF. ([3ad09b9](https://github.com/sebastian-mutz/fsml/commit/3ad09b9107c1aaa6f5d0516491d32a1ac3d7999), [3ae5c64](https://github.com/sebastian-mutz/fsml/commit/3ae5c6413967e13ff11495414b4d83f26f103453), [a287f34](https://github.com/sebastian-mutz/fsml/commit/a287f34ca90b05c863bb840351e641e5f36cab02), [080bf3b](https://github.com/sebastian-mutz/fsml/commit/080bf3b2f8cc6da3158bcdc05418d3c9792835c7)) [contributed by @sebastian-mutz]
+- [x] Added multivariate normal PDF and CDF ([37a62e9](https://github.com/sebastian-mutz/fsml/commit/37a62e9c07890eceb994ead510ff654c66f82874)) [contributed by @sebastian-mutz]
 
 #### NLP module
 - [ ] Implemented Lance-Williams algorithm for clustering; more efficient than re-computing Mahalanobis distance [contributed by @sebastian-mutz]
@@ -37,6 +38,15 @@ The following has changed since the last release (v0.1.0):
 - [x] Added procedure for fixed-n sampling of a rank-1 array ([9f5761a](https://github.com/sebastian-mutz/fsml/commit/9f5761ac30121d27f9029a1f53b7e0cf91781708), [bfb8410](https://github.com/sebastian-mutz/fsml/commit/bfb8410198aacbcafef8497569a3d0ecaca78b5d), [8ed1542](https://github.com/sebastian-mutz/fsml/commit/8ed154287753662a615d5e502aa5fcbc21586d04)) [contributed by @sebastian-mutz]
 - [x] Added procedure for probabilistic (Poisson) sampling of a rank-1 array ([9f5761a](https://github.com/sebastian-mutz/fsml/commit/9f5761ac30121d27f9029a1f53b7e0cf91781708), [bfb8410](https://github.com/sebastian-mutz/fsml/commit/bfb8410198aacbcafef8497569a3d0ecaca78b5d), [8ed1542](https://github.com/sebastian-mutz/fsml/commit/8ed154287753662a615d5e502aa5fcbc21586d04)) [contributed by @sebastian-mutz]
 - [x] Added procedure for k-fold sampling of a rank-1 array ([7284ed9](https://github.com/sebastian-mutz/fsml/commit/7284ed9648e8a9c34f241761821470caa98f352e)) [contributed by @sebastian-mutz]
+
+#### UTL module
+
+- [x] Added general Genz integration algorithm ([37a62e9](https://github.com/sebastian-mutz/fsml/commit/37a62e9c07890eceb994ead510ff654c66f82874)) [contributed by @sebastian-mutz]
+- [x] Added Halton sequence generator ([37a62e9](https://github.com/sebastian-mutz/fsml/commit/37a62e9c07890eceb994ead510ff654c66f82874)) [contributed by @sebastian-mutz]
+- [x] Added radical inverse procedure ([37a62e9](https://github.com/sebastian-mutz/fsml/commit/37a62e9c07890eceb994ead510ff654c66f82874)) [contributed by @sebastian-mutz]
+- [x] Added prime number generator ([37a62e9](https://github.com/sebastian-mutz/fsml/commit/37a62e9c07890eceb994ead510ff654c66f82874)) [contributed by @sebastian-mutz]
+- The four procedures above support the implementation of the multivariate normal distribution CDF.
+
 
 #### IOP module
 - [x] New module for input, output, parsing. Moved I/O procedures from `DAT` to `IOP` (see notes on refactoring).

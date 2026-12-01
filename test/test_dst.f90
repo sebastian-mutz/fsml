@@ -60,6 +60,10 @@ program test_dst
   status = test_llogistic(tol)
   call handle_status(status)
 
+  print*, "> dst: testing all multivariate normal distribution functions (pdf, cdf)"
+  status = test_mvnorm(tol)
+  call handle_status(status)
+
   print*, "> dst: testing results of invalid arguments (and print messages)"
   status = test_invalid()
   call handle_status(status)
@@ -773,6 +777,69 @@ function test_llogistic(tol) result(status)
   enddo
 
 end function test_llogistic
+
+
+! ==================================================================== !
+! -------------------------------------------------------------------- !
+function test_mvnorm(tol) result(status)
+
+! ==== Description
+!! Tests multivariate normal distribution pdf and cdf and checks against answers.
+!! If answers deviate, return test (passed) status as false.
+!! NOTE: The CDF uses randomised Halton integration, so its results can vary slightly between executions; bear this in mind when tests fail.
+
+! ==== Declarations
+  real(wp), intent(in)   :: tol        !! deviation tolerance
+  logical                :: status     !! status (test passed = true)
+  real(wp)               :: res        !! result
+  integer(i4)            :: i, j
+  integer(i4), parameter :: n = 5      !! number of tests per function
+  real(wp), parameter :: x1(n) = &
+                                  [0.0_wp,   &
+                                   1.0_wp,   &
+                                  -1.0_wp,   &
+                                   0.5_wp,   &
+                                   2.0_wp]
+  real(wp), parameter :: x2(n) = &
+                                  [0.0_wp,   &
+                                   1.0_wp,   &
+                                   1.0_wp,   &
+                                  -0.5_wp,   &
+                                  -2.0_wp]
+  real(wp), parameter :: ans(n*2) = &
+                                  [0.15915494309189535_wp,  &
+                                   0.058549831524319168_wp, &
+                                   0.058549831524319168_wp, &
+                                   0.12394999430965298_wp,  &
+                                   0.0029150244650281935_wp,&
+                                   0.25000000000000000_wp,  &
+                                   0.70786098173714096_wp,  &
+                                   0.13348376433140194_wp,  &
+                                   0.21334212592289703_wp,  &
+                                   0.022232563444519644_wp]
+
+! ==== Instructions
+
+! ---- test PDF
+
+  j = 0
+  status = .true.
+
+  do i = 1, n
+     j = j + 1
+     res = fsml_mvnorm_pdf([x1(i), x2(i)])
+     if (abs(res - ans(j)) .gt. tol) status = .false.
+  enddo
+
+! ---- test CDF
+
+  do i = 1, n
+     j = j + 1
+     res = fsml_mvnorm_cdf([x1(i), x2(i)])
+     if (abs(res - ans(j)) .gt. tol) status = .false.
+  enddo
+
+end function test_mvnorm
 
 
 ! ==================================================================== !

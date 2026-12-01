@@ -86,35 +86,37 @@ The following procedures are currently covered and have a public interface. The 
 
 <br>
 
-| Statistical Distribution Functions (DST)          |
-| ------------------------------------------------- |
-| [Normal PDF](./dst.html#fsml_norm_pdf)            |
-| [Normal CDF](./dst.html#fsml_norm_cdf)            |
-| [Normal PPF](./dst.html#fsml_norm_ppf)            |
-| [Student's t PDF](./dst.html#fsml_t_pdf)          |
-| [Student's t CDF](./dst.html#fsml_t_cdf)          |
-| [Student's t PPF](./dst.html#fsml_t_ppf)          |
-| [Gamma PDF](./dst.html#fsml_gamma_pdf)            |
-| [Gamma CDF](./dst.html#fsml_gamma_cdf)            |
-| [Gamma PPF](./dst.html#fsml_gamma_ppf)            |
-| [Exponential PDF](./dst.html#fsml_exp_pdf)        |
-| [Exponential CDF](./dst.html#fsml_exp_cdf)        |
-| [Exponential PPF](./dst.html#fsml_exp_ppf)        |
-| [Chi-squared PDF](./dst.html#fsml_chi2_pdf)       |
-| [Chi-squared CDF](./dst.html#fsml_chi2_cdf)       |
-| [Chi-squared PPF](./dst.html#fsml_chi2_ppf)       |
-| [F PDF](./dst.html#fsml_f_pdf)                    |
-| [F CDF](./dst.html#fsml_f_cdf)                    |
-| [F PPF](./dst.html#fsml_f_ppf)                    |
-| [Generalised Pareto PDF](./dst.html#fsml_gpd_pdf) |
-| [Generalised Pareto CDF](./dst.html#fsml_gpd_cdf) |
-| [Generalised Pareto PPF](./dst.html#fsml_gpd_ppf) |
-| [Logistic PDF](./dst.html#fsml_logistic_pdf)      |
-| [Logistic CDF](./dst.html#fsml_logistic_cdf)      |
-| [Logistic PPF](./dst.html#fsml_logistic_ppf)      |
-| [Log-Logistic PDF](./dst.html#fsml_llogistic_pdf) |
-| [Log-Logistic CDF](./dst.html#fsml_llogistic_cdf) |
-| [Log-Logistic PPF](./dst.html#fsml_llogistic_ppf) |
+| Statistical Distribution Functions (DST)              |
+| ----------------------------------------------------- |
+| [Normal PDF](./dst.html#fsml_norm_pdf)                |
+| [Normal CDF](./dst.html#fsml_norm_cdf)                |
+| [Normal PPF](./dst.html#fsml_norm_ppf)                |
+| [Student's t PDF](./dst.html#fsml_t_pdf)              |
+| [Student's t CDF](./dst.html#fsml_t_cdf)              |
+| [Student's t PPF](./dst.html#fsml_t_ppf)              |
+| [Gamma PDF](./dst.html#fsml_gamma_pdf)                |
+| [Gamma CDF](./dst.html#fsml_gamma_cdf)                |
+| [Gamma PPF](./dst.html#fsml_gamma_ppf)                |
+| [Exponential PDF](./dst.html#fsml_exp_pdf)            |
+| [Exponential CDF](./dst.html#fsml_exp_cdf)            |
+| [Exponential PPF](./dst.html#fsml_exp_ppf)            |
+| [Chi-squared PDF](./dst.html#fsml_chi2_pdf)           |
+| [Chi-squared CDF](./dst.html#fsml_chi2_cdf)           |
+| [Chi-squared PPF](./dst.html#fsml_chi2_ppf)           |
+| [F PDF](./dst.html#fsml_f_pdf)                        |
+| [F CDF](./dst.html#fsml_f_cdf)                        |
+| [F PPF](./dst.html#fsml_f_ppf)                        |
+| [Generalised Pareto PDF](./dst.html#fsml_gpd_pdf)     |
+| [Generalised Pareto CDF](./dst.html#fsml_gpd_cdf)     |
+| [Generalised Pareto PPF](./dst.html#fsml_gpd_ppf)     |
+| [Logistic PDF](./dst.html#fsml_logistic_pdf)          |
+| [Logistic CDF](./dst.html#fsml_logistic_cdf)          |
+| [Logistic PPF](./dst.html#fsml_logistic_ppf)          |
+| [Log-Logistic PDF](./dst.html#fsml_llogistic_pdf)     |
+| [Log-Logistic CDF](./dst.html#fsml_llogistic_cdf)     |
+| [Log-Logistic PPF](./dst.html#fsml_llogistic_ppf)     |
+| [Multivariate Normal PDF](./dst.html#fsml_mvnorm_pdf) |
+| [Multivariate Normal CDF](./dst.html#fsml_mvnorm_cdf) |
 
 <br>
 
