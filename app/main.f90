@@ -75,6 +75,12 @@ program main
   ! invalid probability option; returns sentinel and prints error message
   print*, fsml_norm_ppf(0.95_wp, mu=0.0_wp, sigma=1.0_wp)
 
+  ! multivariate normal pdf
+  print*, "mvnorm pdf", fsml_mvnorm_pdf([0.05_wp, 0.05_wp, 0.01_wp])
+
+  ! multivariate normal cdf
+  print*, "mvnorm cdf", fsml_mvnorm_cdf([0.05_wp, 0.05_wp, 0.01_wp])
+
   ! ---- pure procedure in do concurrent loop
 
   ! generate data

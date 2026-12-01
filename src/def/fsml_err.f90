@@ -28,7 +28,7 @@ module fsml_err
 ! ==== Declarations
 
   ! error messages
-  character(len=128), parameter :: fsml_error(4) = [ character(len=128) ::   &
+  character(len=128), parameter :: fsml_error(5) = [ character(len=128) ::   &
                                   & "Argument value out of valid&
                                   & range. Returning NaN/sentinel.",&
                                   & "Argument value not in list&
@@ -36,7 +36,9 @@ module fsml_err
                                   & "Passed array has invalid&
                                   & dimensions. Returning NaN/sentinel.",&
                                   & "Passed array has invalid&
-                                  & size. Returning NaN/sentinel."]
+                                  & size. Returning NaN/sentinel.",&
+                                  & "Passed variable contain invalid&
+                                  & value(s). Returning NaN/sentinel."]
   ! warning messages
   character(len=128), parameter :: fsml_warning(1) = [ character(len=128) :: &
                                   & "NaN/sentinel returned. Convergence may not have been &

@@ -16,10 +16,11 @@ module fsml_dst
 !! notation is used. Additional parameters are sometimes added to enhance functionality.
 
   ! load modules
-  use :: fsml_ini, only: wp, i4
+  use :: fsml_ini, only: wp, i4, cholesky, ieee_is_finite, linalg_state_type
   use :: fsml_err, only: s_err_print, s_err_warn, fsml_error, fsml_warning
   use :: fsml_con, only: c_eps, c_pi, c_bisect_i, c_conv_tol
-  use :: fsml_utl, only: f_utl_assign_nan, f_utl_is_nan
+  use :: fsml_utl, only: f_utl_assign_nan, f_utl_is_nan, &
+                       & f_utl_halton, f_utl_genz_integral
 
   ! basic options
   implicit none
@@ -53,6 +54,8 @@ module fsml_dst
   public :: f_dst_llogistic_pdf, f_dst_llogistic_pdf_core
   public :: f_dst_llogistic_cdf, f_dst_llogistic_cdf_core
   public :: f_dst_llogistic_ppf, f_dst_llogistic_ppf_core
+  public :: f_dst_mvnorm_pdf, f_dst_mvnorm_pdf_core
+  public :: f_dst_mvnorm_cdf, f_dst_mvnorm_cdf_core
 
   ! additional core features; only exposed in fsml_dst
   public :: f_dst_gammai_core, f_dst_betai_core
@@ -2797,6 +2800,629 @@ elemental function f_dst_llogistic_ppf_core(p, alpha, beta, loc) result(x)
   x = exp(loc + (alpha / beta) * log(p / (1.0_wp - p)))
 
 end function f_dst_llogistic_ppf_core
+
+
+! ==================================================================== !
+! -------------------------------------------------------------------- !
+impure function f_dst_mvnorm_pdf(x, mu, sigma) result(fx)
+
+! ==== Description
+!! Multivariate normal PDF:
+!!
+!! Evaluates:
+!!
+!!   f(x) = exp(-0.5 * (n*log(2*pi) + log(det(sigma))
+!!                   + (x-mu)'*inverse(sigma)*(x-mu)))
+!!
+!! The Cholesky factorisation is used to avoid explicitly calculating
+!! the inverse covariance matrix.
+
+! ==== Declarations
+  real(wp), intent(in)           :: x(:)         !! observation vector
+  real(wp), intent(in), optional :: mu(:)        !! mean vector
+  real(wp), intent(in), optional :: sigma(:,:)   !! covariance matrix
+  real(wp)                       :: fx           !! resulting probability density
+  real(wp), allocatable          :: mu_w(:)      !! working mean vector
+  real(wp), allocatable          :: sigma_w(:,:) !! working covariance matrix
+  real(wp)                       :: tol          !! tolerance for covariance symmetry check
+  integer(i4)                    :: n            !! dimension of distribution
+  integer(i4)                    :: i            !! loop index
+
+! ==== Instructions
+
+  ! determine the distribution dimension
+  n = size(x)
+
+  ! reject zero-dimensional input
+  if (n .lt. 1) then
+     fx = f_utl_assign_nan()
+     call s_err_print(fsml_error(1))
+     return
+  endif
+
+  ! reject non-finite observations
+  if (.not. all(ieee_is_finite(x))) then
+     fx = f_utl_assign_nan()
+     call s_err_print(fsml_error(5))
+     return
+  endif
+
+! ---- pass optional mean vector
+
+  ! allocate and initialise the mean vector
+  allocate(mu_w(n))
+  mu_w = 0.0_wp
+
+  ! pass mean vector if present
+  if (present(mu)) then
+
+     ! check dimension
+     if (size(mu) .ne. n) then
+        fx = f_utl_assign_nan()
+        call s_err_print(fsml_error(4))
+        return
+     endif
+
+     ! reject non-finite mean values
+     if (.not. all(ieee_is_finite(mu))) then
+        fx = f_utl_assign_nan()
+        call s_err_print(fsml_error(5))
+        return
+     endif
+
+     mu_w = mu
+  endif
+
+! ---- pass optional covariance matrix
+
+  ! allocate and initialise covariance matrix
+  allocate(sigma_w(n,n))
+  sigma_w = 0.0_wp
+
+  ! pass covariance matrix if present
+  if (present(sigma)) then
+
+     ! check covariance dimensions
+     if (size(sigma,1) .ne. n .or. size(sigma,2) .ne. n) then
+        fx = f_utl_assign_nan()
+        call s_err_print(fsml_error(4))
+        return
+     endif
+
+     ! reject non-finite covariance values
+     if (.not. all(ieee_is_finite(sigma))) then
+        fx = f_utl_assign_nan()
+        call s_err_print(fsml_error(5))
+        return
+     endif
+
+     ! calculate a scale-dependent symmetry tolerance
+     tol = 100.0_wp * epsilon(1.0_wp) * max(1.0_wp, maxval(abs(sigma)))
+
+     ! reject asymmetric covariance matrices
+     if (maxval(abs(sigma-transpose(sigma))) .gt. tol) then
+        fx = f_utl_assign_nan()
+        return
+     endif
+
+     ! remove negligible floating-point asymmetry
+     sigma_w = 0.5_wp * (sigma + transpose(sigma))
+
+  else
+
+     ! use the identity matrix as default covariance
+     do i = 1, n
+        sigma_w(i,i) = 1.0_wp
+     enddo
+
+  endif
+
+  ! calculate PDF
+  fx = f_dst_mvnorm_pdf_core(x, mu_w, sigma_w)
+
+  ! issue warning in case of suspicious result
+  if ( any([( f_utl_is_nan(x(i)), i=1,size(x) )]) ) then
+     call s_err_warn(fsml_warning(1))
+  endif
+
+end function f_dst_mvnorm_pdf
+
+
+! ==================================================================== !
+! -------------------------------------------------------------------- !
+pure function f_dst_mvnorm_pdf_core(x, mu, sigma) result(fx)
+
+! ==== Description
+!! Multivariate normal PDF:
+!!
+!! Evaluates:
+!!
+!!   f(x) = exp(-0.5 * (n*log(2*pi) + log(det(sigma))
+!!          + (x-mu)'*inverse(sigma)*(x-mu)))
+!!
+!! Solves:
+!!
+!!   L*y = x-mu
+!!
+!! Then:
+!!
+!!   (x-mu)'*inverse(sigma)*(x-mu) = y'y
+!!
+!! The log determinant is calculated from the Cholesky diagonal:
+!!
+!!   log(det(sigma)) = 2*sum(log(L(i,i))).
+!!
+!! The Cholesky factorisation is used to avoid explicitly calculating
+!! the inverse covariance matrix.
+
+! ==== Declarations
+  real(wp), intent(in)    :: x(:)       !! observation vector
+  real(wp), intent(in)    :: mu(:)      !! mean vector
+  real(wp), intent(in)    :: sigma(:,:) !! covariance matrix
+  real(wp)                :: fx         !! resulting density
+  real(wp)                :: d(size(x)) !! centered observation vector
+  real(wp)                :: y(size(x)) !! solution of the forward-substitution system
+  real(wp)                :: log_det    !! logarithm of the covariance determinant
+  real(wp)                :: log_pdf    !! logarithm of the probability density
+  real(wp), allocatable   :: l(:,:)     !! lower-triangular Cholesky factor
+  type(linalg_state_type) :: state      !! status returned by Cholesky factorisation
+  integer(i4)             :: n          !! distribution dimension
+  integer(i4)             :: i          !! row index for forward substitution
+  integer(i4)             :: j          !! column index for forward substitution
+
+! ==== Instructions
+
+  ! get dimension
+  n = size(x)
+
+  ! calculate anomalies
+  d = x - mu
+
+! ---- Cholesky factorisation
+
+  ! allocate the Cholesky factor
+  allocate(l(n,n))
+
+  ! factorise sigma = L*transpose(L)
+  call cholesky(sigma, l, lower=.true., err=state)
+
+  ! reject covariance matrix that is not positive definite
+  if (state%error()) then
+    fx = f_utl_assign_nan()
+    return
+  endif
+
+! ---- L*y = d
+
+  ! initialise y for forward-substitution solution
+  y = 0.0_wp
+
+  ! solve L*y = d
+  do i = 1, n
+      ! start with centered observation
+      y(i) = d(i)
+      ! subtract contributions from previously solved components
+      do j = 1, i-1
+          y(i) = y(i) - l(i,j) * y(j)
+      enddo
+      ! divide by diagonal Cholesky element
+      y(i) = y(i) / l(i,i)
+  enddo
+
+  ! calculate log(det(sigma))
+  log_det = 0.0_wp
+
+  do i = 1, n
+     log_det = log_det + 2.0_wp * log(l(i,i))
+  enddo
+
+  ! calculate the log-density
+  log_pdf = -0.5_wp * ( real(n,wp) * &
+          & log( 2.0_wp * c_pi ) + &
+          & log_det + dot_product(y,y) )
+
+  ! convert the log-density to the ordinary density
+  fx = exp(log_pdf)
+
+end function f_dst_mvnorm_pdf_core
+
+
+! ==================================================================== !
+! -------------------------------------------------------------------- !
+impure function f_dst_mvnorm_cdf(x, mu, sigma, abs_tol, rel_tol, &
+                               & max_samples) result(fx)
+
+! ==== Description
+!! Multivariate normal CDF:
+!!
+!! Evaluates the lower-orthant probability:
+!!
+!!   F(x) = P(X(1) <= x(1), ..., X(n) <= x(n)).
+!!
+!! The default mean is zero and the default covariance matrix is the
+!! identity matrix.
+!!
+!! Numerical integration is performed using Genz's sequential
+!! conditioning transformation and randomly shifted Halton points.
+
+! ==== Declarations
+  real(wp)   , intent(in)             :: x(:)          !! observation vector
+  real(wp)   , intent(in) , optional  :: mu(:)         !! mean vector
+  real(wp)   , intent(in) , optional  :: sigma(:,:)    !! covariance matrix
+  real(wp)   , intent(in) , optional  :: abs_tol       !! absolute integration tolerance
+  real(wp)   , intent(in) , optional  :: rel_tol       !! relative integration tolerance
+  integer(i4), intent(in) , optional  :: max_samples   !! maximum Halton points per replicate
+  real(wp)                            :: fx            !! resulting cumulative probability
+  real(wp)   , allocatable            :: mu_w(:)       !! working mean vector
+  real(wp)   , allocatable            :: sigma_w(:,:)  !! working covariance matrix
+  real(wp)   , allocatable            :: shifts(:,:)   !! random shifts for Halton points
+  real(wp)                            :: abs_tol_w     !! working absolute tolerance
+  real(wp)                            :: rel_tol_w     !! working relative tolerance
+  real(wp)                            :: tol           !! covariance symmetry tolerance
+  integer(i4)                         :: max_samples_w !! working maximum sample count
+  integer(i4)                         :: n             !! distribution dimension
+  integer(i4)                         :: n_rep         !! number of independent replicates
+  integer(i4)                         :: i             !! loop index
+
+! ==== Instructions
+
+! ---- parameters and defaults
+  n_rep         = 8_i4      ! no. of independent randomised replicates
+  abs_tol_w     = 1.0e-5_wp ! absolute tolerance
+  rel_tol_w     = 1.0e-5_wp ! relative tolerance
+  max_samples_w = 16384_i4  ! max no. of samples per replicate
+
+! ---- handle invalid x
+
+  ! determine the distribution dimension
+  n = size(x)
+
+  ! reject zero-dimensional input
+  if (n .lt. 1) then
+     fx = f_utl_assign_nan()
+     call s_err_print(fsml_error(1))
+     return
+  endif
+
+  ! reject non-finite observations
+  if (.not. all(ieee_is_finite(x))) then
+     fx = f_utl_assign_nan()
+     call s_err_print(fsml_error(5))
+     return
+  endif
+
+! ---- pass optional mean vector
+
+  ! allocate and initialise the mean vector
+  allocate(mu_w(n))
+  mu_w = 0.0_wp
+
+  ! pass mean vector if present
+  if (present(mu)) then
+
+     ! check dimension
+     if (size(mu) .ne. n) then
+        fx = f_utl_assign_nan()
+        call s_err_print(fsml_error(4))
+        return
+     endif
+
+     ! reject non-finite mean values
+     if (.not. all(ieee_is_finite(mu))) then
+        fx = f_utl_assign_nan()
+        call s_err_print(fsml_error(5))
+        return
+     endif
+
+     mu_w = mu
+  endif
+
+! ---- pass optional covariance matrix
+
+  ! allocate and initialise covariance matrix
+  allocate(sigma_w(n,n))
+  sigma_w = 0.0_wp
+
+  ! pass covariance matrix if present
+  if (present(sigma)) then
+
+     ! check covariance dimensions
+     if (size(sigma,1) .ne. n .or. size(sigma,2) .ne. n) then
+        fx = f_utl_assign_nan()
+        call s_err_print(fsml_error(4))
+        return
+     endif
+
+     ! reject non-finite covariance values
+     if (.not. all(ieee_is_finite(sigma))) then
+        fx = f_utl_assign_nan()
+        call s_err_print(fsml_error(5))
+        return
+     endif
+
+     ! calculate a scale-dependent symmetry tolerance
+     tol = 100.0_wp * epsilon(1.0_wp) * max(1.0_wp, maxval(abs(sigma)))
+
+     ! reject asymmetric covariance matrices
+     if (maxval(abs(sigma-transpose(sigma))) .gt. tol) then
+        fx = f_utl_assign_nan()
+        return
+     endif
+
+     ! remove negligible floating-point asymmetry
+     sigma_w = 0.5_wp * (sigma + transpose(sigma))
+
+  else
+
+     ! use the identity matrix as default covariance
+     do i = 1, n
+        sigma_w(i,i) = 1.0_wp
+     enddo
+  endif
+
+! ---- pass optional integration controls
+
+  ! pass absolute tolerance if present
+  if (present(abs_tol)) abs_tol_w = abs_tol
+
+  ! reject invalid absolute tolerance
+  if (.not. ieee_is_finite(abs_tol_w) .or. abs_tol_w .le. 0.0_wp) then
+     fx = f_utl_assign_nan()
+     call s_err_print(fsml_error(1))
+     return
+  endif
+
+  ! pass relative tolerance if present
+  if (present(rel_tol)) rel_tol_w = rel_tol
+
+  ! reject invalid relative tolerance
+  if (.not. ieee_is_finite(rel_tol_w) .or. rel_tol_w .lt. 0.0_wp) then
+     fx = f_utl_assign_nan()
+     call s_err_print(fsml_error(1))
+     return
+  endif
+
+  ! pass maximum number of samples if present
+  if (present(max_samples)) max_samples_w = max_samples
+
+  ! reject insufficient maximum sample count
+  if (max_samples_w .lt. 16_i4) then
+     fx = f_utl_assign_nan()
+     call s_err_print(fsml_error(1))
+     return
+  endif
+
+! ---- initialise randomised integration
+
+  ! allocate random shifts for the Halton sequence
+  allocate(shifts(n-1, n_rep))
+
+  ! generate independent random shifts
+  call random_number(shifts)
+
+! ---- calculate CDF
+
+  ! calculate multivariate normal CDF
+  fx = f_dst_mvnorm_cdf_core(x, mu_w, sigma_w, shifts, &
+                           & abs_tol_w, rel_tol_w, max_samples_w)
+
+end function f_dst_mvnorm_cdf
+
+
+! ==================================================================== !
+! -------------------------------------------------------------------- !
+pure function f_dst_mvnorm_cdf_core(x, mu, sigma, shifts, abs_tol, &
+                                  & rel_tol, max_samples) result(fx)
+
+! ==== Description
+!! Multivariate normal CDF core:
+!!
+!! Evaluates the lower-orthant probability:
+!!
+!!   F(x) = P(X(1) <= x(1), ..., X(n) <= x(n)).
+!!
+!! The covariance matrix is factorised as:
+!!
+!!   sigma = L*transpose(L).
+!!
+!! The resulting Cholesky factor is used by the Genz sequential
+!! conditioning transformation.
+!!
+!! The numerical integration uses randomly shifted Halton points,
+!! antithetic sampling, and adaptive sample allocation.
+!!
+!! Integration estimates from independent replicates are combined
+!! using the general numerical integration procedure.
+
+! ==== Declarations
+  real(wp)   , intent(in) :: x(:)           !! observation vector
+  real(wp)   , intent(in) :: mu(:)          !! mean vector
+  real(wp)   , intent(in) :: sigma(:,:)     !! covariance matrix
+  real(wp)   , intent(in) :: shifts(:,:)    !! random shifts for Halton points
+  real(wp)   , intent(in) :: abs_tol        !! absolute integration tolerance
+  real(wp)   , intent(in) :: rel_tol        !! relative integration tolerance
+  integer(i4), intent(in) :: max_samples    !! maximum Halton points per replicate
+  real(wp)                :: fx             !! resulting cumulative probability
+  real(wp)                :: d(size(x))     !! centered observation vector
+  real(wp), allocatable   :: l(:,:)         !! lower-triangular Cholesky factor
+  real(wp), allocatable   :: points(:,:)    !! Halton integration points
+  real(wp), allocatable   :: repl_est(:)    !! estimates from independent replicates
+  real(wp)                :: estimate       !! current integral estimate
+  real(wp)                :: val            !! integrand value
+  type(linalg_state_type) :: state          !! Cholesky factorisation status
+  integer(i4)             :: n              !! distribution dimension
+  integer(i4)             :: n_rep          !! number of independent replicates
+  integer(i4)             :: n_samples      !! current number of Halton points
+  integer(i4)             :: r              !! replicate index
+  integer(i4)             :: i              !! integration point index
+
+! ==== Instructions
+
+  ! get dimension
+  n = size(x)
+
+  ! get number of independent replicates
+  n_rep = size(shifts,2)
+
+  ! calculate anomalies
+  d = x - mu
+
+! ---- Cholesky factorisation
+
+  ! allocate the Cholesky factor
+  allocate(l(n,n))
+
+  ! factorise sigma = L*transpose(L)
+  call cholesky(sigma, l, lower=.true., err=state)
+
+  ! reject covariance matrix that is not positive definite
+  if (state%error()) then
+     fx = f_utl_assign_nan()
+     return
+  endif
+
+! ---- univariate normal CDF
+
+  ! evaluate the exact univariate normal CDF
+  if (n .eq. 1) then
+     fx = f_dst_norm_cdf_core(d(1), mu=0.0_wp, sigma=l(1,1), tail="left")
+     return
+  endif
+
+! ---- adaptive randomised quasi-Monte Carlo integration
+
+  ! initialise and allocate
+  n_samples = min(256_i4,max_samples) ! number of Halton points
+  allocate(points(n-1,n_samples))     ! integration points
+  allocate(repl_est(n_rep))           ! independent replicate estimates
+
+  ! repeat integration with increasing sample counts
+  do
+     ! calculate an estimate for each randomised replicate
+     do r = 1, n_rep
+
+        ! generate randomly shifted Halton points
+        call f_utl_halton(n_samples, shifts(:,r), points)
+        ! initialise replicate estimate
+        repl_est(r) = 0.0_wp
+
+        ! evaluate the integrand at each integration point
+        do i = 1, n_samples
+           ! calculate ordinary integrand contribution
+           val = f_dst_mvnorm_genz_core(d, l, points(:,i))
+           ! accumulate ordinary contribution
+           repl_est(r) = repl_est(r) + val
+           ! calculate antithetic integrand contribution
+           val = f_dst_mvnorm_genz_core(d, l, 1.0_wp - points(:,i))
+           ! accumulate antithetic contribution
+           repl_est(r) = repl_est(r) + val
+        enddo
+
+        ! calculate replicate integral estimate
+        repl_est(r) = repl_est(r) / (2.0_wp * real(n_samples,wp))
+     enddo
+
+     ! combine replicate estimates and calculate standard error
+     estimate = f_utl_genz_integral(repl_est)
+     ! stop if the maximum sample count has been reached
+     if (n_samples .ge. max_samples) exit
+
+     ! double the sample count without integer overflow
+     if (n_samples .gt. max_samples/2_i4) then
+        n_samples = max_samples
+     else
+        n_samples = 2_i4 * n_samples
+     endif
+
+     ! resize integration points for the next iteration
+     deallocate(points)
+     allocate(points(n-1, n_samples))
+
+  enddo
+
+  ! assign the final probability estimate
+  fx = max(0.0_wp,min(1.0_wp, estimate))
+
+  contains
+
+  ! -------------------------------------------------------------------- !
+  pure function f_dst_mvnorm_genz_core(d, l, u) result(val)
+
+     ! ==== Description
+     !! Multivariate normal Genz integrand:
+     !!
+     !! Evaluates the product of conditional normal probabilities using
+     !! the sequential conditioning transformation.
+     !!
+     !! For each dimension:
+     !!
+     !!   a(i) = (d(i)-sum(L(i,j)*z(j), j=1,...,i-1))/L(i,i)
+     !!
+     !!   w(i) = Phi(a(i)).
+     !!
+     !! The next conditional normal variable is generated using:
+     !!
+     !!   z(i) = Phi_inverse(u(i)*w(i)).
+     !!
+     !! The resulting integrand is:
+     !!
+     !!   g(u) = product(w(i), i=1,...,n).
+
+     ! ==== Declarations
+     real(wp), intent(in) :: d(:)       !! centered observation vector
+     real(wp), intent(in) :: l(:,:)     !! lower-triangular Cholesky factor
+     real(wp), intent(in) :: u(:)       !! integration point in the unit hypercube
+     real(wp)             :: val        !! resulting integrand value
+     real(wp)             :: a          !! conditional standardised upper bound
+     real(wp)             :: w          !! conditional normal probability
+     real(wp)             :: p          !! transformed probability for inverse CDF
+     real(wp)             :: z(size(d)) !! sequentially generated normal variables
+     integer(i4)          :: n          !! distribution dimension
+     integer(i4)          :: i          !! row index
+     integer(i4)          :: j          !! column index
+
+     ! ==== Instructions
+
+     ! get dimension
+     n = size(d)
+
+     ! initialise
+     z   = 0.0_wp ! sequential normal vector
+     val = 1.0_wp ! integrand
+
+     ! apply sequential conditioning transformation
+     do i = 1, n
+
+        ! initialise conditional upper bound
+        a = d(i)
+
+        ! subtract contributions from previously generated components
+        do j = 1, i-1
+           a = a - l(i,j)*z(j)
+        enddo
+
+        ! standardise the conditional upper bound
+        a = a/l(i,i)
+        ! calculate conditional normal probability
+        w = f_dst_norm_cdf_core(a, mu=0.0_wp, sigma=1.0_wp, tail="left")
+        ! accumulate conditional probability
+        val = val * w
+
+        ! generate next normal component when required
+        if (i .lt. n) then
+           ! transform integration coordinate
+           p = u(i) * w
+           ! keep probability strictly inside the unit interval
+           p = max(nearest(0.0_wp,1.0_wp), &
+             & min(nearest(1.0_wp,-1.0_wp),p))
+           ! calculate conditional normal quantile
+           z(i) = f_dst_norm_ppf_core(p, mu=0.0_wp, sigma=1.0_wp)
+        endif
+     enddo
+
+  end function f_dst_mvnorm_genz_core
+
+end function f_dst_mvnorm_cdf_core
 
 
 ! ==================================================================== !

@@ -47,6 +47,7 @@ module fsml
   public :: fsml_gpd_pdf, fsml_gpd_cdf, fsml_gpd_ppf
   public :: fsml_logistic_pdf, fsml_logistic_cdf, fsml_logistic_ppf
   public :: fsml_llogistic_pdf, fsml_llogistic_cdf, fsml_llogistic_ppf
+  public :: fsml_mvnorm_pdf, fsml_mvnorm_cdf
   ! public statistical tests
   public :: fsml_ttest_1sample, fsml_ttest_paired, fsml_ttest_2sample
   public :: fsml_anova_1way
@@ -406,6 +407,17 @@ interface fsml_llogistic_ppf
   module procedure f_dst_llogistic_ppf
 end interface
 
+! multivariate normal distribution pdf
+interface fsml_mvnorm_pdf
+  !! Probability density function for multivariate normal distribution.
+  module procedure f_dst_mvnorm_pdf
+end interface
+
+! multivariate normal distribution cdf
+interface fsml_mvnorm_cdf
+  !! Cumulative density function for multivariate normal distribution.
+  module procedure f_dst_mvnorm_cdf
+end interface
 
 ! ==================================================================== !
 ! -------------------------------------------------------------------- !

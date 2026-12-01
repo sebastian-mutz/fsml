@@ -814,6 +814,81 @@ Invalid argument values will result in the return of a sentinel value (NaN).
 The result is a scalar of the same type as `p`.
 
 
+<br> 
+# Multivariate Normal Distribution
+
+<br> 
+## `fsml_mvnorm_pdf` 
+
+### Description
+
+Probability density function for the multivariate normal distribution.
+
+$$
+f(\mathbf{x}) = \frac{1}{\sqrt{(2\pi)^n |\boldsymbol{\Sigma}|}} \cdot e^{-\frac{1}{2}(\mathbf{x}-\boldsymbol{\mu})^T \boldsymbol{\Sigma}^{-1}(\mathbf{x}-\boldsymbol{\mu})}
+$$
+
+where (n) is the number of dimensions, \(\boldsymbol{\mu}\) is the mean vector (`mu`), and \(\boldsymbol{\Sigma}\) is the covariance matrix (`sigma`).
+
+The location parameter \(\boldsymbol{\mu}\) (`mu`) and covariance matrix \(\boldsymbol{\Sigma}\) (`sigma`) are optional arguments.
+
+### Syntax
+
+`result =` [[fsml(module):fsml_mvnorm_pdf(interface)]]`(x [, mu, sigma])`
+
+### Parameters
+
+`x`: A one-dimensional array of type `real`.
+
+`mu`: An optional argument and one-dimensional array of type `real`. It will default to a zero vector if not passed.
+
+`sigma`: An optional argument and two-dimensional array of type `real`. If passed, it must be symmetric and positive definite. It will default to an identity matrix if not passed.
+
+Invalid argument values will result in the return of a sentinel value (NaN).
+
+### Returns
+
+The result is a scalar of type `real`.
+
+
+<br> 
+## `fsml_mvnorm_cdf` 
+
+### Description 
+
+Cumulative distribution function \\(F(\mathbf{x}) = \mathbb{P}(X_1 \leq x_1,\ldots,X_n \leq x_n)\\) for the multivariate normal distribution.
+
+The location parameter \(\boldsymbol{\mu}\) (`mu`) and covariance matrix \(\boldsymbol{\Sigma}\) (`sigma`) are optional arguments.
+
+The procedure uses Cholesky factorisation and Genz's transformation for numerical integration. Randomised Halton sequences are used for integration.
+
+The integration is adaptive; convergence tolerances and maximum number of samples can be specified by passing them as optional arguments.
+
+### Syntax
+
+`result =` [[fsml(module):fsml_mvnorm_cdf(interface)]]`(x [, mu, sigma, abs_tol, rel_tol, max_samples, abs_error])`
+
+### Parameters
+
+`x`: A one-dimensional array of type `real`.
+
+`mu`: An optional argument and one-dimensional array of type `real`. It will default to a zero vector if not passed.
+
+`sigma`: An optional argument and two-dimensional array of type `real`. If passed, it must be symmetric and positive definite. It will default to an identity matrix if not passed.
+
+`abs_tol`: An optional argument and positive scalar of type `real`. It will default to *1.0e-5* if not passed.
+
+`rel_tol`: An optional argument and positive scalar of type `real`. It will default to *1.0e-5* if not passed.
+
+`max_samples`: An optional argument and positive scalar of type `integer`. It specifies the maximum number of integration samples per replicate. It will default to *16384* if not passed.
+
+Invalid argument values will result in the return of a sentinel value (NaN).
+
+### Returns
+
+The result is a scalar of type `real`.
+
+
 <br>
 # Examples
 
