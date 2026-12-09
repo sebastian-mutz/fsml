@@ -11,7 +11,7 @@ This is a guide to FSML's public API (Application Programming Interface).
 
 The FSML procedures are categorised into several thematic modules:
 
-:::{figure} ../../media/fig/modules.png
+:::{figure} ../media/fig/modules.png
 :alt: FSML modules
 :align: center
 :width: 50%

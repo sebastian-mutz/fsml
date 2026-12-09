@@ -8,7 +8,7 @@ Get Started
    :gutter: 4
 
    .. grid-item-card:: Handbook
-      :img-top: ../media/fig/FSML_handbook.png
+      :img-top: media/fig/FSML_handbook.png
       :img-alt: Handbook
       :link: handbook/index
       :link-type: doc
@@ -16,7 +16,7 @@ Get Started
       This is the manual for the software. It includes a information about the library, a tutorial, a contributor guide, and more.
 
    .. grid-item-card:: API Reference
-      :img-top: ../media/fig/FSML_api.png
+      :img-top: media/fig/FSML_api.png
       :img-alt: API Reference
       :link: api/index
       :link-type: doc
@@ -24,7 +24,7 @@ Get Started
       This is the API documentation. It includes in-depth descriptions of all procedures and how to use them.
 
    .. grid-item-card:: Modules
-      :img-top: ../media/fig/FSML_mod.png
+      :img-top: media/fig/FSML_mod.png
       :img-alt: Modules
       :link: src/index
       :link-type: doc

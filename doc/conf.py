@@ -37,7 +37,7 @@ source_suffix = {
 }
 
 # Entry point, relative to the Sphinx source directory (doc/)
-root_doc = "sphinx/index"
+root_doc = "index"
 
 # MyST configuration
 myst_enable_extensions = [
@@ -47,7 +47,7 @@ myst_enable_extensions = [
 
 # Fortran source discovery
 fortran_sources = [
-    "../../src",
+    "../src",
 ]
 
 fortran_doc_chars = [">", "!"]
