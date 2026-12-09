@@ -1,0 +1,147 @@
+/* Light theme */
+html[data-theme="light"] {
+  --pst-color-primary: #a373c9;
+  --pst-color-secondary: #a19574;
+  --pst-color-border: #dedede;
+  --pst-color-background: #f5f5f5;
+  --pst-color-on-background: #e6e6e6;
+  --pst-color-surface: #ffffff;
+  --pst-color-text-base:  #444444;
+  --pst-color-text-muted: #666666;
+  --pst-color-info: #a98dc3;
+  --pst-color-tip: #7cd169;
+  --pst-color-attention: #d49b50;
+  --pst-color-warning: #d49b50;
+  --pst-color-danger: #c75c5c;
+}
+
+/* Dark theme */
+html[data-theme="dark"] {
+  --pst-color-primary: #a373c9;
+  --pst-color-secondary: #a19574;
+  --pst-color-border: #383838;
+  --pst-color-background: #222222;
+  --pst-color-on-background: #333333;
+  --pst-color-surface: #333333;
+  --pst-color-text-base:  #dedede;
+  --pst-color-text-muted: #bdbdbd;
+  --pst-color-info: #a98dc3;
+  --pst-color-tip: #7cd169;
+  --pst-color-attention: #d49b50;
+  --pst-color-warning: #d49b50;
+  --pst-color-danger: #c75c5c;
+}
+
+
+/* Admonition title backgrounds (dark theme) */
+html[data-theme="dark"] .admonition.note > .admonition-title {
+    background-color: #5f4673 !important;
+}
+html[data-theme="dark"] .admonition.tip > .admonition-title {
+    background-color: #46735d !important;
+}
+html[data-theme="dark"] .admonition.attention > .admonition-title {
+    background-color: #735f46 !important;
+}
+html[data-theme="dark"] .admonition.warning > .admonition-title {
+    background-color: #735f46 !important;
+}
+html[data-theme="dark"] .admonition.danger > .admonition-title {
+    background-color: #73465a !important;
+}
+
+/* Admonition title backgrounds (light theme) */
+html[data-theme="light"] .admonition.note > .admonition-title {
+    background-color: #dbc7eb !important;
+}
+html[data-theme="light"] .admonition.tip > .admonition-title {
+    background-color: #b6deca !important;
+}
+html[data-theme="light"] .admonition.attention > .admonition-title {
+    background-color: #f0cda1 !important;
+}
+html[data-theme="light"] .admonition.warning > .admonition-title {
+    background-color: #f0cda1 !important;
+}
+html[data-theme="light"] .admonition.danger > .admonition-title {
+    background-color: #ebb0ca !important;
+}
+
+
+
+
+/* Prevent image dimming in dark mode */
+html[data-theme="dark"] img {
+    filter: none !important;
+}
+
+/* Override the sidebar width */
+.bd-sidebar {
+    width: 250px;
+}
+
+/* Transparent images background  */
+html[data-theme="light"] img,
+html[data-theme="dark"] img {
+    background-color: transparent !important;
+    opacity: 1 !important;
+    filter: none !important;
+}
+
+
+/* Alternating table rows - light mode */
+html[data-theme="light"] table tbody tr:nth-child(odd) {
+    background-color: #f0f0f0;
+}
+
+html[data-theme="light"] table tbody tr:nth-child(even) {
+    background-color: #e6e6e6;
+}
+
+/* Alternating table rows - dark mode */
+html[data-theme="dark"] table tbody tr:nth-child(odd) {
+    background-color: #303030;
+}
+
+html[data-theme="dark"] table tbody tr:nth-child(even) {
+    background-color: #393939;
+}
+
+
+html[data-theme="light"] {
+    --pst-color-target: #e0e0e0;
+}
+
+html[data-theme="dark"] {
+    --pst-color-target: #404040;
+}
+
+
+
+
+/* section links */
+html[data-theme="light"] a[href*="#"] {
+    color: #444444;
+}
+
+html[data-theme="dark"] a[href*="#"] {
+    color: #dedede;
+}
+
+.bd-content a[href*="#"]:hover {
+    color: #a19574 !important;
+}
+
+
+
+
+/* Don't show the "This Page" / local TOC on source pages */
+.sidebar-secondary-item div[role="note"][aria-label="source link"] h3 {
+    display: none;
+}
+/* Show a simple "show source"; no bullet point */
+.sidebar-secondary-item div[role="note"][aria-label="source link"] ul {
+    list-style: none;
+    padding-left: 0;
+    margin-left: 0;
+}

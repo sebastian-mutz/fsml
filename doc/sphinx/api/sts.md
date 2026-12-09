@@ -1,133 +1,126 @@
 ---
-title: STS: Basic Statistics
+title: "STS: Basic Statistics"
 ---
 
-# Overview
+# STS: Basic Statistics
 
 This is the API documentation for all population and sample statistics procedures.
 
-[TOC]
+:::{note}
+The corresponding auto-documentation for the module can be found [here](../src/fsml_sts.rst).
+:::
 
+## Mean
 
-<br>
-# Mean
+### `fsml_mean`
 
-## `fsml_mean`
-
-### Description
+#### Description
 The procedure computes the arithmetic mean.
 $$ \bar{x} = \frac{1}{n} \cdot \sum_{i=1}^{n} x_i $$
-where \( n \) is the size of (or number of observations in) vector `x`,
-\( x_i \) are individual elements in `x`, and
-\( \bar{x} \) is the arithmetic mean of `x`.
+where {math}`n` is the size of (or number of observations in) vector `x`,
+{math}`x_i` are individual elements in `x`, and
+{math}`\bar{x}` is the arithmetic mean of `x`.
 
-### Syntax
-`result =` [[fsml(module):fsml_mean(interface)]]`(x)`
+#### Syntax
+`result = fsml_mean(x)`
 
-### Parameters
+#### Parameters
 `x`: A rank-1 array of type `real`. Must have a length of at least 2.
 
 Invalid argument values will result in the return of a sentinel value.
 
-### Returns
+#### Returns
 The result is a scalar and the same type as `x`.
 
+## Median
 
-<br>
-# Median
+### `fsml_median`
 
-## `fsml_median`
-
-### Description
+#### Description
 The procedure computes median of vector `x` and handles tied ranks.
 
-### Syntax
-`result =` [[fsml(module):fsml_median(interface)]]`(x)`
+#### Syntax
+`result = fsml_median(x)`
 
-### Parameters
+#### Parameters
 `x`: A rank-1 array of type `real`. Must have a length of at least 2.
 
 Invalid argument values will result in the return of a sentinel value.
 
-### Returns
+#### Returns
 The result is a scalar and the same type as `x`.
 
-<br>
-# Variance
+## Variance
 
-## `fsml_var`
+### `fsml_var`
 
-### Description
+#### Description
 The procedure computes the population or sample variance (depending on passed arguments).
 $$ \operatorname{var}(x) = \frac{1}{n - \nu} \cdot \sum_{i=1}^{n} (x_i - \bar{x})^2 $$
-where \( n \) is the size of (or number of observations in) vector `x`,
-\( x_i \) are individual elements in `x`,
-\( \nu \) (`ddf`) is a degrees of freedom adjustment
+where {math}`n` is the size of (or number of observations in) vector `x`,
+{math}`x_i` are individual elements in `x`,
+{math}`\nu` (`ddf`) is a degrees of freedom adjustment
 (`ddf = 0.0` for population variance, `ddf = 1.0` for sample variance), and
-\( \bar{x} \) is the arithmetic mean of `x`.
+{math}`\bar{x}` is the arithmetic mean of `x`.
 
-### Syntax
-`result =` [[fsml(module):fsml_var(interface)]]`(x [,ddf])`
+#### Syntax
+`result = fsml_var(x [,ddf])`
 
-### Parameters
+#### Parameters
 `x`: A rank-1 array of type `real`.
 
 `ddf`: An optional argument and scalar of type `real`. If passed, it must be either *0.0* or *1.0*. It will default to *0.0* if not passed.
 
 Invalid argument values will result in the return of a sentinel value.
 
-### Returns
+#### Returns
 The result is a scalar and the same type as `x`.
 
+## Standard Deviation
 
-<br>
-# Standard Deviation
+### `fsml_std`
 
-## `fsml_std`
-
-### Description
+#### Description
 The procedure computes the population or sample standard deviation (depending on passed arguments).
 $$ \sigma = \sqrt{\operatorname{var}(x)} = \sqrt{ \frac{1}{n - \nu} \cdot \sum_{i=1}^{n} (x_i - \bar{x})^2 } $$
-where \( \operatorname{var}(x) \) is the variance of vector `x`,
-\( n \) is the size of (or number of observations in) vector `x`,
-\( x_i \) are individual elements in `x`, and
-\( \nu \) (`ddf`) is a degrees of freedom adjustment
+where {math}`\operatorname{var}(x)` is the variance of vector `x`,
+{math}`n` is the size of (or number of observations in) vector `x`,
+{math}`x_i` are individual elements in `x`, and
+{math}`\nu` (`ddf`) is a degrees of freedom adjustment
 (`ddf = 0.0` for population variance, `ddf = 1.0` for sample variance).
 
-### Syntax
-`result =` [[fsml(module):fsml_std(interface)]]`(x [,ddf])`
+#### Syntax
+`result = fsml_std(x [,ddf])`
 
-### Parameters
+#### Parameters
 `x`: A rank-1 array of type `real`.
 
 `ddf`: An optional argument and scalar of type `real`. If passed, it must be either *0.0* or *1.0*. It will default to *0.0* if not passed.
 
 Invalid argument values will result in the return of a sentinel value.
 
-### Returns
+#### Returns
 The result is a scalar and the same type as `x`.
 
+## Covariance
 
-<br>
-# Covariance
+### `fsml_cov`
 
-## `fsml_cov`
-
-### Description
+#### Description
 The procedure computes the population or sample covariance (depending on passed arguments).
 $$ \operatorname{cov}(x, y) = \frac{1}{n - \nu} \cdot \sum_{i=1}^{n} (x_i - \bar{x}) \cdot (y_i - \bar{y}) $$
-where \( n \) is the size of (or number of observations in) vectors `x` and `y`,
-\( x_i \) and \( y_i \) are individual elements in `x` and `y`,
-\( \nu \) (`ddf`) is a degrees of freedom adjustment
+where {math}`n` is the size of (or number of observations in) vectors `x` and `y`,
+{math}`x_i` and `y_i` are individual elements in `x` and `y`,
+{math}`\nu` (`ddf`) is a degrees of freedom adjustment
 (`ddf = 0.0` for population variance, `ddf = 1.0` for sample variance), and
-\( \bar{x} \) and \( \bar{y} \) are the arithmetic means of `x` and `y`.
+{math}`\bar{x}` and {math}`\bar{y}` are the arithmetic means of `x` and `y`.
 
 Vectors `x` and `y` must be the same size.
 
-### Syntax
-`result =` [[fsml(module):fsml_cov(interface)]]`(x, y [,ddf])`
+#### Syntax
+`result = fsml_cov(x, y [,ddf])`
 
-### Parameters
+#### Parameters
 `x`: A rank-1 array of type `real`. It must be the same size as `y`.
 
 `y`: A rank-1 array of type `real`. It must be the same size as `x`.
@@ -136,130 +129,119 @@ Vectors `x` and `y` must be the same size.
 
 Invalid argument values will result in the return of a sentinel value.
 
-### Returns
+#### Returns
 The result is a scalar and the same type as `x` and `y`.
 
+## Slope (Regression Coefficient)
 
-<br>
-# Slope (Regression Coefficient)
+### `fsml_slope`
 
-## `fsml_slope`
-
-### Description
+#### Description
 The procedure computes the regression coefficient/slope for 
 an ordinary least squares regression.
 $$ m = \frac{\operatorname{cov}(x, y)}{\operatorname{var}(x)} $$
-where \( m \) is the slope of the regression line (linear slope),
-\( \operatorname{cov}(x, y) \) is the covariance of `x` and `y`, and
-\( \operatorname{var}(x) \) is the variance of `x`.
+where {math}`m` is the slope of the regression line (linear slope),
+{math}`\operatorname{cov}(x, y)` is the covariance of `x` and `y`, and
+{math}`\operatorname{var}(x)` is the variance of `x`.
 
-The y-intercept (\( c \)) can be calculated as 
+The y-intercept ({math}`c`) can be calculated as 
 $$ c = \bar{y} - m \cdot \bar{x} $$ 
 
-where \( \bar{y} \) and \( \bar{x} \) are the mean of \( y \) and \( x \), respectively. Therefore, it can be computed as `c = fsml_mean(y) - fsml_slope(x,y) * fsml_mean(x)`, where `c` is a scalar of type `real`.
+where {math}`\bar{y}` and {math}`\bar{x}` are the mean of {math}`y` and {math}`x`, respectively. Therefore, it can be computed as `c = fsml_mean(y) - fsml_slope(x,y) * fsml_mean(x)`, where `c` is a scalar of type `real`.
 
 Vectors `x` and `y` must be the same size.
 
-### Syntax
-`result =` [[fsml(module):fsml_slope(interface)]]`(x, y)`
+#### Syntax
+`result = fsml_slope(x, y)`
 
-### Parameters
+#### Parameters
 `x`: A rank-1 array of type `real`. It must be the same size as `y`.
 
 `y`: A rank-1 array of type `real`. It must be the same size as `x`.
 
 Invalid argument values will result in the return of a sentinel value.
 
-### Returns
+#### Returns
 The result is a scalar and the same type as `x` and `y`.
 
+## Pearson Correlation Coefficient
 
-<br>
-# Pearson Correlation Coefficient
+### `fsml_pcc`
 
-## `fsml_pcc`
-
-### Description
+#### Description
 The procedure computes the Pearson correlation coefficient (PCC).
 $$ \rho_{x,y} = \frac{\operatorname{cov}(x, y)}{\sigma_x \cdot \sigma_y} $$
-where \( \rho_{x,y} \) is the Pearson correlation coefficient for vectors `x` and `y`,
-\( \operatorname{cov}(x, y) \) is the covariance of `x` and `y`, and
-\( \sigma_{x} \) and \( \sigma_{y} \) are the standard deviations of `x` and `y`.
+where {math}`\rho_{x,y}` is the Pearson correlation coefficient for vectors `x` and `y`,
+{math}`\operatorname{cov}(x, y)` is the covariance of `x` and `y`, and
+{math}`\sigma_{x}` and {math}`\sigma_{y}` are the standard deviations of `x` and `y`.
 
 Vectors `x` and `y` must be the same size.
 
-### Syntax
-`result =` [[fsml(module):fsml_pcc(interface)]]`(x, y)`
+#### Syntax
+`result = fsml_pcc(x, y)`
 
-### Parameters
+#### Parameters
 `x`: A rank-1 array of type `real`. It must be the same size as `y`.
 
 `y`: A rank-1 array of type `real`. It must be the same size as `x`.
 
 Invalid argument values will result in the return of a sentinel value.
 
-### Returns
+#### Returns
 The result is a scalar and the same type as `x` and `y`.
 
+## Spearman Rank Correlation Coefficient
 
-<br>
-# Spearman Rank Correlation Coefficient
+### `fsml_scc`
 
-## `fsml_scc`
-
-### Description
+#### Description
 The procedure computes the Spearman rank correlation coefficient (SCC).
 The procedure gets the ranks of vectors `x` and `y`, then
 calculates the Pearson correlation coefficient on these ranks.
 
 Vectors `x` and `y` must be the same size.
 
-### Syntax
-`result =` [[fsml(module):fsml_scc(interface)]]`(x, y)`
+#### Syntax
+`result = fsml_scc(x, y)`
 
-### Parameters
+#### Parameters
 `x`: A rank-1 array of type `real`. It must be the same size as `y`.
 
 `y`: A rank-1 array of type `real`. It must be the same size as `x`.
 
 Invalid argument values will result in the return of a sentinel value.
 
-### Returns
+#### Returns
 The result is a scalar and the same type as `x` and `y`.
 
+## Quantile
 
-<br>
-# Quantile
+### `fsml_quantile`
 
-## `fsml_quantile`
-
-### Description
+#### Description
 The procedure computes the quantile value for a given dataset (array). It uses
 the Hyndman & Fan (1996) type 7 percentile definition:
 $$ h = (n - 1) \cdot p + 1 $$
 $$ Q(p) = x[k] + f \cdot ( x[k+1] - x[k] ) $$
-where \( k = floor(h) \), and  \( f = h - k \).
+where {math}`k = floor(h)`, and  {math}`f = h - k`.
 
-It returns the quantile value \( Q(p) \) (`q`) for a given data vector `x` and specified quantile \( p \) (`p`), which must have a value between *0.0* and *1.0*.
+It returns the quantile value {math}`Q(p)` (`q`) for a given data vector `x` and specified quantile {math}`p` (`p`), which must have a value between *0.0* and *1.0*.
 
-### Syntax
-`result =` [[fsml(module):fsml_quantile(interface)]]`(x, p)`
+#### Syntax
+`result = fsml_quantile(x, p)`
 
-### Parameters
+#### Parameters
 `x`: A rank-1 array of type `real`.
 
 `p`: A scalar of type `real`. It must be between *0.0* or *1.0*.
 
 Invalid argument values will result in the return of a sentinel value (NaN).
 
-### Returns
+#### Returns
 The result is a scalar and the same type as `p`.
 
+## Examples
 
-<br>
-# Examples
-
-```fortran
-{!example/example_sts.f90!}
+```{literalinclude} ../../../example/example_sts.f90
+:language: fortran
 ```
-

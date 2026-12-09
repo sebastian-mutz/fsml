@@ -1,20 +1,20 @@
 ---
-title: NLP: Non-Linear Procedures
+title: "NLP: Non-Linear Procedures"
 ---
 
-# Overview
+# NLP: Non-Linear Procedures
 
 This is the API documentation for all nonlinear procedures.
 
-[TOC]
+:::{note}
+The corresponding auto-documentation for the module can be found [here](../src/fsml_nlp.rst).
+:::
 
+## Hierarchical Clustering
 
-<br>
-# Hierarchical Clustering
+### `fsml_hclust`
 
-## `fsml_hclust`
-
-### Description
+#### Description
 The procedure is an implementation of the agglomerative hierarchical clustering method
 that groups data points into clusters by iteratively merging the most similar clusters.
 The procedure uses centroid linkage and the Mahalanobis distance as a measure of similarity.
@@ -34,14 +34,14 @@ and cluster sizes (`cc`), the covariance matrix (`cov`) and standard deviations
 **Note:** This procedure uses the pure procedure for calculating the Mahalanobis distance
 `f_lin_mahalanobis_core`, which uses`chol` from the `stdlib_linalg` module.
 
-@note
+:::{note}
 The current implementation of the procedure is exact, but very slow for large `nd`.
-@endnote
+:::
 
-### Syntax
-`call` [[fsml(module):fsml_hclust(interface)]]`(x, nd, nv, nc, gm, cm, cl, cc, cov, sigma)`
+#### Syntax
+`call fsml_hclust(x, nd, nv, nc, gm, cm, cl, cc, cov, sigma)`
 
-### Parameters
+#### Parameters
 `x`: A rank-2 array of type `real` with dimensions `nd`, `nv`.
 
 `nd`: A scalar of type `integer`.
@@ -52,7 +52,7 @@ The current implementation of the procedure is exact, but very slow for large `n
 
 Invalid argument values will result in the return of a sentinel value.
 
-### Returns
+#### Returns
 `gm`: A rank-1 array of type `real` with dimension `nv`.
 
 `cm`: A rank-2 array of type `real`  with dimensions `nv`, `nv`.
@@ -65,13 +65,11 @@ Invalid argument values will result in the return of a sentinel value.
 
 `sigma`: A rank-1 array of type `real` with dimension `nv`.
 
+## K-Means Clustering
 
-<br>
-# K-Means Clustering
+### `fsml_kmeans`
 
-## `fsml_kmeans`
-
-### Description
+#### Description
 The procedure implements the k-means clustering algorithm using the Mahalanobis
 distance as the similarity measure. It accepts initial centroids (`cm_in`), refines
 them iteratively, and returns the final centroids (`cm`).
@@ -95,10 +93,10 @@ used in the distance calculations are returned.
 **Note:** This procedure uses the pure procedure for calculating the Mahalanobis distance
 `f_lin_mahalanobis_core`, which uses`chol` from the `stdlib_linalg` module.
 
-### Syntax
-`call` [[fsml(module):fsml_kmeans(interface)]]`(x, nd, nv, nc, cm_in, gm, cm, cl, cc, cov, sigma, [cov_in])`
+#### Syntax
+`call fsml_kmeans(x, nd, nv, nc, cm_in, gm, cm, cl, cc, cov, sigma, [cov_in])`
 
-### Parameters
+#### Parameters
 `x`: A rank-2 array of type `real` with dimensions `nd`, `nv`.
 
 `nd`: A scalar of type `integer`.
@@ -113,7 +111,7 @@ used in the distance calculations are returned.
 
 Invalid argument values will result in the return of a sentinel value.
 
-### Returns
+#### Returns
 `gm`: A rank-1 array of type `real` with dimension `nv`.
 
 `cm`: A rank-2 array of type `real` with dimensions `nv`, `nc`.
@@ -126,13 +124,11 @@ Invalid argument values will result in the return of a sentinel value.
 
 `sigma`: A rank-1 array of type `real` with dimension `nv`.
 
+## Hybrid Hierarchical/K-Means Clustering
 
-<br>
-# Hybrid Hierarchical/K-Means Clustering
+### `fsml_hkmeans`
 
-## `fsml_hkmeans`
-
-### Description
+#### Description
 The procedure implements a hybrid clustering approach combining agglomerative hierarchical
 clustering and k-means clustering, both using the Mahalanobis distance as the similarity measure.
 The hierarchical step first partitions the data into `nc` clusters by iteratively merging the most
@@ -155,10 +151,10 @@ calculations are returned.
 **Note:** This procedure uses the pure procedure for calculating the Mahalanobis distance
 `f_lin_mahalanobis_core`, which uses`chol` from the `stdlib_linalg` module.
 
-### Syntax
-`call` [[fsml(module):fsml_hkmeans(interface)]]`(x, nd, nv, nc, gm, cm, cl, cc, cov, sigma)`
+#### Syntax
+`call fsml_hkmeans(x, nd, nv, nc, gm, cm, cl, cc, cov, sigma)`
 
-### Parameters
+#### Parameters
 `x`: A rank-2 array of type `real` with dimensions `nd`, `nv`.
 
 `nd`: A scalar of type `integer`. It must be at least *1*.
@@ -169,7 +165,7 @@ calculations are returned.
 
 Invalid argument values will result in the return of a sentinel value.
 
-### Returns
+#### Returns
 `gm`: A rank-1 array of type `real` with dimension `nv`.
 
 `cm`: A rank-2 array of type `real` with dimensions `nv`, `nc`.
@@ -182,10 +178,8 @@ Invalid argument values will result in the return of a sentinel value.
 
 `sigma`: A rank-1 array of type `real` with dimension `nv`.
 
-<br>
-# Examples
+## Examples
 
-```fortran
-{!example/example_nlp.f90!}
+```{literalinclude} ../../../example/example_nlp.f90
+:language: fortran
 ```
-

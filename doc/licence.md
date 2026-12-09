@@ -1,5 +1,0 @@
----
-title: Licence (MIT)
----
-
-{!LICENCE!}

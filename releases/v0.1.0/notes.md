@@ -1,4 +1,4 @@
-# FSML v0.1.0 (alpha) – initial release
+# FSML v0.1.0 Herbert (alpha) – initial release
  
 This is the initial release of the FSML (Fortran Statistics and Machine Learning) library/package. This version was reviewed in the process of publishing its associated paper in the _Journal of Open Source Software (JOSS)_.
 

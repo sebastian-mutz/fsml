@@ -7,9 +7,9 @@
    viewBox="0 0 210 297"
    version="1.1"
    id="svg5"
-   inkscape:version="1.2.2 (b0a8486541, 2022-12-01)"
+   inkscape:version="1.4.3 (0d15f75042, 2025-12-25)"
    sodipodi:docname="FSML.svg"
-   inkscape:export-filename="model.png"
+   inkscape:export-filename="modules.png"
    inkscape:export-xdpi="96"
    inkscape:export-ydpi="96"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
@@ -26,11 +26,11 @@
      inkscape:pagecheckerboard="0"
      inkscape:document-units="mm"
      showgrid="true"
-     inkscape:zoom="1.0824416"
-     inkscape:cx="211.09684"
-     inkscape:cy="559.38353"
+     inkscape:zoom="1.5308036"
+     inkscape:cx="484.38611"
+     inkscape:cy="781.94225"
      inkscape:window-width="1720"
-     inkscape:window-height="1356"
+     inkscape:window-height="1200"
      inkscape:window-x="0"
      inkscape:window-y="0"
      inkscape:window-maximized="0"
@@ -53,7 +53,7 @@
      id="layer1">
     <path
        style="fill:#e5e5e5;fill-opacity:1;stroke:#999999;stroke-width:0.877897;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:1"
-       d="m 100.3996,154.30786 -9.867028,7.36952"
+       d="m 90.874594,140.02027 -9.867028,7.36952"
        id="path2318"
        sodipodi:nodetypes="cc"
        inkscape:export-filename="modules.png"
@@ -61,22 +61,22 @@
        inkscape:export-ydpi="96" />
     <path
        style="fill:#e5e5e5;fill-opacity:1;stroke:#999999;stroke-width:0.877897;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:1"
-       d="m 53.459908,154.30786 9.867009,7.36952"
+       d="m 43.934902,140.02027 9.867009,7.36952"
        id="path2416"
        sodipodi:nodetypes="cc" />
     <path
        style="fill:#e5e5e5;fill-opacity:1;stroke:#999999;stroke-width:0.83133;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:1"
-       d="m 101.63396,180.38936 -9.439738,-0.0163"
+       d="m 92.108945,166.10177 -9.439729,-0.0163"
        id="path2418"
        sodipodi:nodetypes="cc" />
     <path
        style="fill:#e5e5e5;fill-opacity:1;stroke:#999999;stroke-width:0.83133;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:1"
-       d="m 61.224088,180.38936 -9.43974,-0.0163"
+       d="m 51.699082,166.10177 -9.43974,-0.0163"
        id="path2421"
        sodipodi:nodetypes="cc" />
     <path
        style="fill:#e5e5e5;fill-opacity:1;stroke:#999999;stroke-width:0.845973;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:1"
-       d="m 76.35434,190.8267 -0.01629,9.78254"
+       d="m 66.829334,176.53911 -0.01629,9.78254"
        id="path2423"
        sodipodi:nodetypes="cc" />
     <rect
@@ -311,6 +311,21 @@
        d="M 126.20575,91.883543 H 37.055239"
        id="path2003-3" />
     <path
+       style="fill:#e5e5e5;fill-opacity:1;stroke:#808080;stroke-width:0.344105;stroke-linejoin:bevel;stroke-dasharray:1.37642, 0.344105;stroke-dashoffset:0;stroke-opacity:1"
+       d="M 90.079679,232.86457 H 47.85524"
+       id="path2003-3-53"
+       inkscape:export-filename="modules.png"
+       inkscape:export-xdpi="185.4052"
+       inkscape:export-ydpi="185.4052" />
+    <path
+       style="fill:#e5e5e5;fill-opacity:1;stroke:#808080;stroke-width:0.344105;stroke-linejoin:bevel;stroke-dasharray:1.37642, 0.344105;stroke-dashoffset:0;stroke-opacity:1"
+       d="M 90.00214,241.82831 H 47.777757"
+       id="path2003-3-53-6" />
+    <path
+       style="fill:#e5e5e5;fill-opacity:1;stroke:#808080;stroke-width:0.344105;stroke-linejoin:bevel;stroke-dasharray:1.37642, 0.344105;stroke-dashoffset:0;stroke-opacity:1"
+       d="M 90.04691,250.73187 H 47.82253"
+       id="path2003-3-53-6-9" />
+    <path
        style="fill:#e5e5e5;fill-opacity:1;stroke:#734f96;stroke-width:0.5;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:1"
        d="M 117.01288,83.662963 H 48.04179"
        id="path2003-3-5" />
@@ -319,8 +334,8 @@
        id="rect1438"
        width="22.095913"
        height="12.545181"
-       x="43.367298"
-       y="142.28931"
+       x="33.842289"
+       y="128.002"
        ry="3.3337057"
        inkscape:export-filename="FSML_light.png"
        inkscape:export-xdpi="96"
@@ -329,24 +344,24 @@
     <text
        xml:space="preserve"
        style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:8.81944px;line-height:1.25;font-family:Cousine;-inkscape-font-specification:Cousine;fill:#808080;fill-opacity:1;stroke:none;stroke-width:0.265;stroke-dasharray:none"
-       x="46.979027"
-       y="151.83649"
+       x="37.454018"
+       y="137.54918"
        id="text1450"
        inkscape:export-filename="/home/sebastian/Academia/Community/groups/CSD/img/logo/CSD_darkGrey.png"
        inkscape:export-xdpi="96"
        inkscape:export-ydpi="96"><tspan
          sodipodi:role="line"
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:8.81944px;font-family:'IBM Plex Sans';-inkscape-font-specification:'IBM Plex Sans';fill:#ffffff;fill-opacity:1;stroke-width:0.265;stroke-dasharray:none"
-         x="46.979027"
-         y="151.83649"
+         x="37.454018"
+         y="137.54918"
          id="tspan1448">STS</tspan></text>
     <rect
        style="fill:#734f96;fill-opacity:1;stroke:#999999;stroke-width:0.456284;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
        id="rect1617"
        width="22.095913"
        height="12.545181"
-       x="65.382858"
-       y="200.4976"
+       x="55.857849"
+       y="186.2103"
        ry="3.3337057"
        inkscape:export-filename="FSML_light.png"
        inkscape:export-xdpi="96"
@@ -355,24 +370,24 @@
     <text
        xml:space="preserve"
        style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:8.81944px;line-height:1.25;font-family:Cousine;-inkscape-font-specification:Cousine;fill:#808080;fill-opacity:1;stroke:none;stroke-width:0.265;stroke-dasharray:none"
-       x="68.465424"
-       y="210.04478"
+       x="58.940414"
+       y="195.75748"
        id="text1621"
        inkscape:export-filename="/home/sebastian/Academia/Community/groups/CSD/img/logo/CSD_darkGrey.png"
        inkscape:export-xdpi="96"
        inkscape:export-ydpi="96"><tspan
          sodipodi:role="line"
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:8.81944px;font-family:'IBM Plex Sans';-inkscape-font-specification:'IBM Plex Sans';fill:#ffffff;fill-opacity:1;stroke-width:0.265;stroke-dasharray:none"
-         x="68.465424"
-         y="210.04478"
+         x="58.940414"
+         y="195.75748"
          id="tspan1619">DST</tspan></text>
     <rect
        style="fill:#734f96;fill-opacity:1;stroke:#999999;stroke-width:0.456;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
        id="rect1623"
        width="22.095913"
        height="12.545181"
-       x="88.488304"
-       y="142.34981"
+       x="78.963295"
+       y="128.0625"
        ry="3.3337057"
        inkscape:export-filename="FSML_light.png"
        inkscape:export-xdpi="96"
@@ -381,24 +396,24 @@
     <text
        xml:space="preserve"
        style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:8.81944px;line-height:1.25;font-family:Cousine;-inkscape-font-specification:Cousine;fill:#808080;fill-opacity:1;stroke:none;stroke-width:0.265;stroke-dasharray:none"
-       x="92.100021"
-       y="151.89699"
+       x="82.575012"
+       y="137.60968"
        id="text1627"
        inkscape:export-filename="/home/sebastian/Academia/Community/groups/CSD/img/logo/CSD_darkGrey.png"
        inkscape:export-xdpi="96"
        inkscape:export-ydpi="96"><tspan
          sodipodi:role="line"
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:8.81944px;font-family:'IBM Plex Sans';-inkscape-font-specification:'IBM Plex Sans';fill:#ffffff;fill-opacity:1;stroke-width:0.265;stroke-dasharray:none"
-         x="92.100021"
-         y="151.89699"
+         x="82.575012"
+         y="137.60968"
          id="tspan1625">TST</tspan></text>
     <rect
        style="fill:#734f96;fill-opacity:1;stroke:#999999;stroke-width:0.456284;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
        id="rect1629"
        width="22.095913"
        height="12.545181"
-       x="29.554379"
-       y="174.15822"
+       x="20.029369"
+       y="159.87091"
        ry="3.3337057"
        inkscape:export-filename="FSML_light.png"
        inkscape:export-xdpi="96"
@@ -407,24 +422,24 @@
     <text
        xml:space="preserve"
        style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:8.81944px;line-height:1.25;font-family:Cousine;-inkscape-font-specification:Cousine;fill:#808080;fill-opacity:1;stroke:none;stroke-width:0.265;stroke-dasharray:none"
-       x="33.695255"
-       y="183.7054"
+       x="24.170246"
+       y="169.41809"
        id="text1633"
        inkscape:export-filename="/home/sebastian/Academia/Community/groups/CSD/img/logo/CSD_darkGrey.png"
        inkscape:export-xdpi="96"
        inkscape:export-ydpi="96"><tspan
          sodipodi:role="line"
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:8.81944px;font-family:'IBM Plex Sans';-inkscape-font-specification:'IBM Plex Sans';fill:#ffffff;fill-opacity:1;stroke-width:0.265;stroke-dasharray:none"
-         x="33.695255"
-         y="183.7054"
+         x="24.170246"
+         y="169.41809"
          id="tspan1631">LIN</tspan></text>
     <rect
        style="fill:#734f96;fill-opacity:1;stroke:#999999;stroke-width:0.456284;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
        id="rect1635"
        width="22.095913"
        height="12.545181"
-       x="101.77704"
-       y="174.15822"
+       x="92.252022"
+       y="159.87091"
        ry="3.3337057"
        inkscape:export-filename="FSML_light.png"
        inkscape:export-xdpi="96"
@@ -433,42 +448,55 @@
     <text
        xml:space="preserve"
        style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:8.81944px;line-height:1.25;font-family:Cousine;-inkscape-font-specification:Cousine;fill:#808080;fill-opacity:1;stroke:none;stroke-width:0.265;stroke-dasharray:none"
-       x="104.85958"
-       y="183.7054"
+       x="95.334572"
+       y="169.41809"
        id="text1639"
        inkscape:export-filename="/home/sebastian/Academia/Community/groups/CSD/img/logo/CSD_darkGrey.png"
        inkscape:export-xdpi="96"
        inkscape:export-ydpi="96"><tspan
          sodipodi:role="line"
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:8.81944px;font-family:'IBM Plex Sans';-inkscape-font-specification:'IBM Plex Sans';fill:#ffffff;fill-opacity:1;stroke-width:0.265;stroke-dasharray:none"
-         x="104.85958"
-         y="183.7054"
+         x="95.334572"
+         y="169.41809"
          id="tspan1637">NLP</tspan></text>
     <rect
        style="fill:#333333;fill-opacity:1;stroke:#999999;stroke-width:0.71;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
        id="rect2414"
        width="30.302559"
        height="30.302559"
-       x="61.550026"
-       y="160.17223"
+       x="52.025017"
+       y="145.88492"
        ry="5.6356845"
        inkscape:export-filename="FSML_small.png"
        inkscape:export-xdpi="55.831539"
-       inkscape:export-ydpi="55.831539" />
+       inkscape:export-ydpi="55.831539"
+       rx="5.6356845" />
+    <rect
+       style="fill:#734f96;fill-opacity:1;stroke:none;stroke-width:0.732607;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       id="rect2414-6"
+       width="31.267393"
+       height="31.267393"
+       x="152.92369"
+       y="132.0477"
+       ry="0"
+       inkscape:export-filename="FSML_handbook.png"
+       inkscape:export-xdpi="207.96107"
+       inkscape:export-ydpi="207.96107"
+       rx="0" />
     <rect
        style="fill:#999999;fill-opacity:1;fill-rule:evenodd;stroke-width:0.0685301;stroke-miterlimit:4;stroke-dasharray:none"
        id="rect2416"
        width="0.46071073"
        height="7.6453342"
-       x="186.26727"
-       y="-69.493637"
+       x="171.97997"
+       y="-59.968628"
        inkscape:export-filename="/home/sebastian/Academia/Community/groups/CSD/img/logo/CSD_darkGrey.png"
        inkscape:export-xdpi="96"
        inkscape:export-ydpi="96"
        transform="rotate(90)" />
     <g
        id="g2428"
-       transform="matrix(0.71009023,0,0,0.71009023,69.249131,155.20178)">
+       transform="matrix(0.71009023,0,0,0.71009023,59.724125,140.91419)">
       <title
          id="title2418">1</title>
       <path
@@ -483,21 +511,33 @@
       <title
          id="title2426">1</title>
     </g>
+    <rect
+       style="fill:none;fill-opacity:1;stroke:#999999;stroke-width:0.5;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       id="rect2414-8-6"
+       width="79.770004"
+       height="42.60952"
+       x="29.22274"
+       y="220.82945"
+       ry="5.6356845"
+       inkscape:export-filename="modules.png"
+       inkscape:export-xdpi="162.0132"
+       inkscape:export-ydpi="162.0132"
+       rx="5.6356845" />
     <circle
        style="fill:#734f96;fill-opacity:1;stroke:#808080;stroke-width:0.351322;stroke-opacity:1"
        id="circle2430"
-       cx="76.962311"
-       cy="173.10681"
+       cx="67.437302"
+       cy="158.8195"
        r="0.87830138" />
     <circle
        style="fill:#734f96;fill-opacity:1;stroke:#808080;stroke-width:0.351322;stroke-opacity:1"
        id="circle2432"
-       cx="76.962311"
-       cy="179.17494"
+       cx="67.437302"
+       cy="164.88763"
        r="0.87830138" />
     <g
        id="g2444"
-       transform="matrix(0.71009023,0,0,0.71009023,69.249131,155.20178)">
+       transform="matrix(0.71009023,0,0,0.71009023,59.724125,140.91419)">
       <title
          id="title2434">1</title>
       <path
@@ -512,23 +552,68 @@
       <title
          id="title2442">1</title>
     </g>
+    <g
+       id="g2444-5"
+       transform="matrix(0.71009023,0,0,0.71009023,143.45457,142.79919)">
+      <title
+         id="title2434-3">1</title>
+      <path
+         style="font-variation-settings:normal;vector-effect:none;fill:#e5e5e5;fill-opacity:1;stroke:#808080;stroke-width:1.01685;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;stop-color:#000000"
+         d="M 23.059856,21.750406 V -9.2525283 l 24.084971,0.1777895 V 21.957015 Z"
+         id="path2438-6"
+         sodipodi:nodetypes="ccccc" />
+      <title
+         id="title2442-2">1</title>
+      <path
+         style="fill:#333333;fill-opacity:1;stroke:#808080;stroke-width:0.422482;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:1"
+         d="m 27.90211,4.6671206 13.86945,0.00664"
+         id="path1"
+         sodipodi:nodetypes="cc" />
+      <path
+         style="fill:#333333;fill-opacity:1;stroke:#808080;stroke-width:0.422482;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:1"
+         d="m 27.907734,8.7055003 13.86945,0.00664"
+         id="path1-1"
+         sodipodi:nodetypes="cc" />
+      <path
+         style="fill:#333333;fill-opacity:1;stroke:#808080;stroke-width:0.422482;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:1"
+         d="m 27.944358,12.552385 13.86945,0.0066"
+         id="path1-1-7"
+         sodipodi:nodetypes="cc" />
+      <path
+         style="fill:#333333;fill-opacity:1;stroke:#808080;stroke-width:0.422482;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:1"
+         d="m 27.998584,16.537697 13.86945,0.0066"
+         id="path1-1-7-9"
+         sodipodi:nodetypes="cc" />
+    </g>
+    <rect
+       style="fill:#734f96;fill-opacity:1;stroke:none;stroke-width:0.732607;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       id="rect2414-6-1"
+       width="31.267393"
+       height="31.267393"
+       x="153.24452"
+       y="170.23442"
+       ry="0"
+       inkscape:export-filename="FSML_api.png"
+       inkscape:export-xdpi="207.96107"
+       inkscape:export-ydpi="207.96107"
+       rx="0" />
     <circle
        style="fill:#734f96;fill-opacity:1;stroke:#999999;stroke-width:0.261419;stroke-opacity:1"
        id="circle2446"
-       cx="86.317383"
-       cy="185.1147"
+       cx="76.792374"
+       cy="170.82739"
        r="0.65354514" />
     <circle
        style="fill:#734f96;fill-opacity:1;stroke:#999999;stroke-width:0.261419;stroke-opacity:1"
        id="circle2448"
-       cx="86.317383"
-       cy="187.92828"
+       cx="76.792374"
+       cy="173.64098"
        r="0.65354514" />
     <text
        xml:space="preserve"
        style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:6.2626px;line-height:1.25;font-family:Cousine;-inkscape-font-specification:Cousine;fill:#999999;fill-opacity:1;stroke:none;stroke-width:0.188174;stroke-dasharray:none"
-       x="68.827103"
-       y="188.71388"
+       x="59.302094"
+       y="174.42657"
        id="text2452"
        inkscape:export-filename="/home/sebastian/Academia/Community/groups/CSD/img/logo/CSD_darkGrey.png"
        inkscape:export-xdpi="96"
@@ -536,17 +621,364 @@
          sodipodi:role="line"
          id="tspan2450"
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:6.2626px;font-family:'IBM Plex Sans';-inkscape-font-specification:'IBM Plex Sans';fill:#999999;fill-opacity:1;stroke-width:0.188174;stroke-dasharray:none"
-         x="68.827103"
-         y="188.71388">FSML</tspan></text>
+         x="59.302094"
+         y="174.42657">FSML</tspan></text>
     <rect
        style="fill:#333333;fill-opacity:1;fill-rule:evenodd;stroke-width:0.169329;stroke-miterlimit:4;stroke-dasharray:none"
        id="rect2601"
        width="1.560824"
        height="13.777259"
-       x="76.182098"
-       y="169.08835"
+       x="66.657089"
+       y="154.80104"
        inkscape:export-filename="/home/sebastian/Academia/Community/groups/CSD/img/logo/CSD_darkGrey.png"
        inkscape:export-xdpi="96"
        inkscape:export-ydpi="96" />
+    <rect
+       style="fill:#e5e5e5;fill-opacity:1;stroke:#808080;stroke-width:0.28542;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       id="rect1438-6"
+       width="13.831533"
+       height="7.8529944"
+       x="33.904793"
+       y="228.93423"
+       ry="3.3337057"
+       inkscape:export-filename="modules.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96"
+       rx="3.2129667" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:5.52077px;line-height:1.25;font-family:Cousine;-inkscape-font-specification:Cousine;fill:#808080;fill-opacity:1;stroke:none;stroke-width:0.165884;stroke-dasharray:none"
+       x="36.165661"
+       y="234.91054"
+       id="text1450-2"
+       inkscape:export-filename="/home/sebastian/Academia/Community/groups/CSD/img/logo/CSD_darkGrey.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96"><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:5.52077px;font-family:'IBM Plex Sans';-inkscape-font-specification:'IBM Plex Sans';fill:#808080;fill-opacity:1;stroke-width:0.165884;stroke-dasharray:none"
+         x="36.165661"
+         y="234.91054"
+         id="tspan1448-9">STS</tspan></text>
+    <rect
+       style="fill:#e5e5e5;fill-opacity:1;stroke:#808080;stroke-width:0.28542;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       id="rect1617-1"
+       width="13.831533"
+       height="7.8529944"
+       x="33.814835"
+       y="237.95737"
+       ry="3.3337057"
+       inkscape:export-filename="FSML_light.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96"
+       rx="3.2129667" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:5.52077px;line-height:1.25;font-family:Cousine;-inkscape-font-specification:Cousine;fill:#808080;fill-opacity:1;stroke:none;stroke-width:0.165884;stroke-dasharray:none"
+       x="35.744453"
+       y="243.93385"
+       id="text1621-2"
+       inkscape:export-filename="/home/sebastian/Academia/Community/groups/CSD/img/logo/CSD_darkGrey.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96"><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:5.52077px;font-family:'IBM Plex Sans';-inkscape-font-specification:'IBM Plex Sans';fill:#808080;fill-opacity:1;stroke-width:0.165884;stroke-dasharray:none"
+         x="35.744453"
+         y="243.93385"
+         id="tspan1619-7">DST</tspan></text>
+    <rect
+       style="fill:#e5e5e5;fill-opacity:1;stroke:#808080;stroke-width:0.28542;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       id="rect1623-0"
+       width="13.831533"
+       height="7.8529944"
+       x="33.870651"
+       y="246.84943"
+       ry="3.3337057"
+       inkscape:export-filename="FSML_light.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96"
+       rx="3.2129667" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:5.52077px;line-height:1.25;font-family:Cousine;-inkscape-font-specification:Cousine;fill:#808080;fill-opacity:1;stroke:none;stroke-width:0.165884;stroke-dasharray:none"
+       x="36.1315"
+       y="252.82552"
+       id="text1627-9"
+       inkscape:export-filename="/home/sebastian/Academia/Community/groups/CSD/img/logo/CSD_darkGrey.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96"><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:5.52077px;font-family:'IBM Plex Sans';-inkscape-font-specification:'IBM Plex Sans';fill:#808080;fill-opacity:1;stroke-width:0.165884;stroke-dasharray:none"
+         x="36.1315"
+         y="252.82552"
+         id="tspan1625-3">TST</tspan></text>
+    <rect
+       style="fill:#e5e5e5;fill-opacity:1;stroke:#808080;stroke-width:0.28542;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       id="rect1623-0-4"
+       width="13.831533"
+       height="7.8529944"
+       x="89.750237"
+       y="228.91196"
+       ry="3.3337057"
+       inkscape:export-filename="FSML_light.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96"
+       rx="3.2129667" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:5.52077px;line-height:1.25;font-family:Cousine;-inkscape-font-specification:Cousine;fill:#808080;fill-opacity:1;stroke:none;stroke-width:0.165884;stroke-dasharray:none"
+       x="92.011078"
+       y="234.88844"
+       id="text1627-9-5"
+       inkscape:export-filename="/home/sebastian/Academia/Community/groups/CSD/img/logo/CSD_darkGrey.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96"><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:5.52077px;font-family:'IBM Plex Sans';-inkscape-font-specification:'IBM Plex Sans';fill:#808080;fill-opacity:1;stroke-width:0.165884;stroke-dasharray:none"
+         x="92.011078"
+         y="234.88844"
+         id="tspan1625-3-0">DAT</tspan></text>
+    <rect
+       style="fill:#e5e5e5;fill-opacity:1;stroke:#808080;stroke-width:0.28542;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       id="rect1629-6"
+       width="13.831533"
+       height="7.8529944"
+       x="89.766678"
+       y="237.92844"
+       ry="3.3337057"
+       inkscape:export-filename="FSML_light.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96"
+       rx="3.2129667" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:5.52077px;line-height:1.25;font-family:Cousine;-inkscape-font-specification:Cousine;fill:#808080;fill-opacity:1;stroke:none;stroke-width:0.165884;stroke-dasharray:none"
+       x="92.358772"
+       y="243.90475"
+       id="text1633-0"
+       inkscape:export-filename="/home/sebastian/Academia/Community/groups/CSD/img/logo/CSD_darkGrey.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96"><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:5.52077px;font-family:'IBM Plex Sans';-inkscape-font-specification:'IBM Plex Sans';fill:#808080;fill-opacity:1;stroke-width:0.165884;stroke-dasharray:none"
+         x="92.358772"
+         y="243.90475"
+         id="tspan1631-6">LIN</tspan></text>
+    <rect
+       style="fill:#e5e5e5;fill-opacity:1;stroke:#808080;stroke-width:0.28542;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       id="rect1635-2"
+       width="13.831533"
+       height="7.8529944"
+       x="89.840462"
+       y="246.98923"
+       ry="3.3337057"
+       inkscape:export-filename="FSML_light.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96"
+       rx="3.2129667" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:5.52077px;line-height:1.25;font-family:Cousine;-inkscape-font-specification:Cousine;fill:#808080;fill-opacity:1;stroke:none;stroke-width:0.165884;stroke-dasharray:none"
+       x="91.770073"
+       y="252.9655"
+       id="text1639-6"
+       inkscape:export-filename="/home/sebastian/Academia/Community/groups/CSD/img/logo/CSD_darkGrey.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96"><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:5.52077px;font-family:'IBM Plex Sans';-inkscape-font-specification:'IBM Plex Sans';fill:#808080;fill-opacity:1;stroke-width:0.165884;stroke-dasharray:none"
+         x="91.770073"
+         y="252.9655"
+         id="tspan1637-1">NLP</tspan></text>
+    <rect
+       style="fill:#333333;fill-opacity:1;stroke:#999999;stroke-width:0.71;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       id="rect2414-8"
+       width="30.302559"
+       height="30.302559"
+       x="53.66658"
+       y="226.98007"
+       ry="5.6356845"
+       inkscape:export-filename="FSML_small.png"
+       inkscape:export-xdpi="55.831539"
+       inkscape:export-ydpi="55.831539"
+       rx="5.6356845" />
+    <rect
+       style="fill:#999999;fill-opacity:1;fill-rule:evenodd;stroke-width:0.0685301;stroke-miterlimit:4;stroke-dasharray:none"
+       id="rect2416-7"
+       width="0.46071073"
+       height="7.6453342"
+       x="253.07512"
+       y="-61.610184"
+       inkscape:export-filename="/home/sebastian/Academia/Community/groups/CSD/img/logo/CSD_darkGrey.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96"
+       transform="rotate(90)" />
+    <g
+       id="g2428-9"
+       transform="matrix(0.71009023,0,0,0.71009023,61.365676,222.00962)">
+      <title
+         id="title2418-2">1</title>
+      <path
+         style="font-variation-settings:normal;vector-effect:none;fill:#cccccc;fill-opacity:1;stroke:none;stroke-width:0.742852;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;stop-color:#000000"
+         d="M 10.86279,38.928416 26.945985,29.642768 V 11.071488 L 10.86279,20.357121 Z"
+         id="path2420-0"
+         sodipodi:nodetypes="ccccc" />
+      <path
+         style="font-variation-settings:normal;vector-effect:none;fill:#b3b3b3;fill-opacity:1;stroke:none;stroke-width:0.742852;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;stop-color:#000000"
+         d="M -5.2204075,29.642768 V 11.071488 L 10.86279,20.357121 v 18.571295 z"
+         id="path2422-2" />
+      <title
+         id="title2426-3">1</title>
+    </g>
+    <circle
+       style="fill:#734f96;fill-opacity:1;stroke:#808080;stroke-width:0.351322;stroke-opacity:1"
+       id="circle2430-7"
+       cx="69.078857"
+       cy="239.91466"
+       r="0.87830138" />
+    <circle
+       style="fill:#734f96;fill-opacity:1;stroke:#808080;stroke-width:0.351322;stroke-opacity:1"
+       id="circle2432-5"
+       cx="69.078857"
+       cy="245.98279"
+       r="0.87830138" />
+    <g
+       id="g2444-9"
+       transform="matrix(0.71009023,0,0,0.71009023,61.365676,222.00962)">
+      <title
+         id="title2434-2">1</title>
+      <path
+         style="font-variation-settings:normal;vector-effect:none;fill:#a98dc3;fill-opacity:1;stroke:none;stroke-width:0.742852;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;stop-color:#000000"
+         d="M 10.86279,38.928416 26.945985,29.642768 V 11.071488 L 10.86279,20.357121 Z"
+         id="path2436-2"
+         sodipodi:nodetypes="ccccc" />
+      <path
+         style="font-variation-settings:normal;vector-effect:none;fill:#734f96;fill-opacity:1;stroke:none;stroke-width:0.742852;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;stop-color:#000000"
+         d="M -5.2204075,29.642768 V 11.071488 L 10.86279,20.357121 v 18.571295 z"
+         id="path2438-8" />
+      <title
+         id="title2442-9">1</title>
+    </g>
+    <circle
+       style="fill:#734f96;fill-opacity:1;stroke:#999999;stroke-width:0.261419;stroke-opacity:1"
+       id="circle2446-7"
+       cx="78.433929"
+       cy="251.92253"
+       r="0.65354514" />
+    <circle
+       style="fill:#734f96;fill-opacity:1;stroke:#999999;stroke-width:0.261419;stroke-opacity:1"
+       id="circle2448-3"
+       cx="78.433929"
+       cy="254.73613"
+       r="0.65354514" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:6.2626px;line-height:1.25;font-family:Cousine;-inkscape-font-specification:Cousine;fill:#999999;fill-opacity:1;stroke:none;stroke-width:0.188174;stroke-dasharray:none"
+       x="60.943649"
+       y="255.52171"
+       id="text2452-6"
+       inkscape:export-filename="/home/sebastian/Academia/Community/groups/CSD/img/logo/CSD_darkGrey.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96"><tspan
+         sodipodi:role="line"
+         id="tspan2450-1"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:6.2626px;font-family:'IBM Plex Sans';-inkscape-font-specification:'IBM Plex Sans';fill:#999999;fill-opacity:1;stroke-width:0.188174;stroke-dasharray:none"
+         x="60.943649"
+         y="255.52171">FSML</tspan></text>
+    <rect
+       style="fill:#333333;fill-opacity:1;fill-rule:evenodd;stroke-width:0.169329;stroke-miterlimit:4;stroke-dasharray:none"
+       id="rect2601-2"
+       width="1.560824"
+       height="13.777259"
+       x="68.298645"
+       y="235.89619"
+       inkscape:export-filename="/home/sebastian/Academia/Community/groups/CSD/img/logo/CSD_darkGrey.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96" />
+    <rect
+       style="fill:#734f96;fill-opacity:1;stroke:none;stroke-width:0.732607;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       id="rect2414-6-1-3"
+       width="31.267393"
+       height="31.267393"
+       x="153.71797"
+       y="208.11899"
+       ry="0"
+       inkscape:export-filename="FSML_mod.png"
+       inkscape:export-xdpi="207.96107"
+       inkscape:export-ydpi="207.96107"
+       rx="0" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:6.70278px;line-height:1.25;font-family:Cousine;-inkscape-font-specification:Cousine;white-space:pre;inline-size:37.1136;display:inline;fill:#e5e5e5;fill-opacity:1;stroke:none;stroke-width:0.265;stroke-dasharray:none"
+       x="159.16351"
+       y="220.43585"
+       id="text1450-1-1"
+       inkscape:export-filename="/home/sebastian/Academia/Community/groups/CSD/img/logo/CSD_darkGrey.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96"
+       transform="translate(-3.9928247,16.375635)"><tspan
+         x="159.16351"
+         y="220.43585"
+         id="tspan4"><tspan
+           style="font-family:'IBM Plex Sans';-inkscape-font-specification:'IBM Plex Sans'"
+           id="tspan3">fsml.mod</tspan></tspan></text>
+    <g
+       id="g2"
+       transform="matrix(0.08288851,0,0,0.08288851,144.47748,147.0776)"
+       style="fill:#e5e5e5;fill-opacity:1;stroke:#808080;stroke-opacity:1">
+      <path
+         fill="#ffffff"
+         d="m 304.92961,624.73803 c -4.30255,0 -8.201,-2.82309 -9.47953,-6.86298 l -5.39587,-17.07887 c -23.85317,-1.12587 -46.89365,-8.69826 -66.87868,-21.98083 l -14.48925,10.57172 c -1.64784,1.20108 -3.63467,1.83529 -5.74721,1.83529 -2.85902,0 -5.54965,-1.17526 -7.38382,-3.22382 l -28.93698,-32.33816 c -3.27434,-3.65824 -3.24179,-9.58168 0.073,-13.20512 l 12.09047,-13.2096 c -5.42618,-10.54591 -9.4133,-21.80124 -11.86036,-33.48873 -2.44593,-11.68749 -3.30914,-23.59612 -2.56828,-35.4329 l -16.37282,-7.25137 c -4.49001,-1.98795 -6.89553,-7.40065 -5.36219,-12.06689 l 13.53513,-41.22838 c 1.30771,-3.97927 5.19269,-6.75747 9.4481,-6.75747 0.68248,0 1.36272,0.0741 2.02275,0.21889 l 17.5144,3.87263 c 12.97724,-20.18146 31.04616,-36.36008 52.44779,-46.95987 L 235.678,332.3442 c -0.52196,-4.88289 2.96228,-9.6726 7.76772,-10.67724 l 42.47548,-8.89134 c 0.62747,-0.13134 1.27404,-0.19869 1.92172,-0.19869 4.30255,0 8.19981,2.82199 9.47616,6.86186 l 5.39587,17.07887 c 23.85092,1.12475 46.8914,8.69714 66.87867,21.97971 l 14.48702,-10.56835 c 1.64783,-1.2022 3.63466,-1.83754 5.74945,-1.83754 2.85677,0 5.54628,1.17414 7.37933,3.2227 l 28.94035,32.33817 c 3.27434,3.65711 3.24291,9.58055 -0.0718,13.20399 l -12.09047,13.2096 c 5.42617,10.54703 9.4133,21.80348 11.85923,33.49097 2.44594,11.68188 3.30802,23.59275 2.56829,35.43178 l 16.37057,7.24912 c 4.48664,1.98795 6.89441,7.40066 5.36556,12.0669 l -13.53738,41.23062 c -1.30659,3.97815 -9.44585,6.75859 -9.44585,6.75859 v 0 c 0,0 -1.36609,-0.0741 -2.02724,-0.22001 L 407.6274,540.2024 c -12.97837,20.18259 -31.04616,36.36121 -52.44666,46.95763 l 1.90601,17.80962 c 0.52308,4.88176 -2.96116,9.67148 -7.76547,10.67948 l -42.47661,8.89246 c -0.62411,0.12909 -1.26842,0.19644 -1.91498,0.19644 z"
+         id="path1-7"
+         style="fill:#e5e5e5;fill-opacity:1;stroke:#808080;stroke-width:6.77116;stroke-dasharray:none;stroke-opacity:1"
+         sodipodi:nodetypes="sccccscccccccccsccccccsscccscccccccccssccccccs" />
+    </g>
+    <ellipse
+       style="fill:#734f96;stroke:#808080;stroke-width:0.510862;stroke-linejoin:bevel;fill-opacity:1;stroke-opacity:1"
+       id="path2"
+       cx="169.03799"
+       cy="185.97881"
+       rx="7.6103635"
+       ry="7.6864395" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:6.35px;line-height:1.25;font-family:Cousine;-inkscape-font-specification:Cousine;fill:#e5e5e5;fill-opacity:1;stroke:none;stroke-width:0.265;stroke-dasharray:none"
+       x="163.40648"
+       y="187.74374"
+       id="text1450-1-1-4"
+       inkscape:export-filename="/home/sebastian/Academia/Community/groups/CSD/img/logo/CSD_darkGrey.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96"><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:6.35px;font-family:'IBM Plex Sans';-inkscape-font-specification:'IBM Plex Sans Bold';fill:#e5e5e5;fill-opacity:1;stroke-width:0.265;stroke-dasharray:none"
+         x="163.40648"
+         y="187.74374"
+         id="tspan2-4-0">API</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:3.88056px;line-height:1.25;font-family:Cousine;-inkscape-font-specification:Cousine;fill:#734f96;fill-opacity:1;stroke:none;stroke-width:0.265;stroke-dasharray:none"
+       x="161.42735"
+       y="141.62767"
+       id="text1450-1-1-4-6"
+       inkscape:export-filename="/home/sebastian/Academia/Community/groups/CSD/img/logo/CSD_darkGrey.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96"><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:3.88056px;font-family:'IBM Plex Sans';-inkscape-font-specification:'IBM Plex Sans Bold';fill:#734f96;fill-opacity:1;stroke-width:0.265;stroke-dasharray:none"
+         x="161.42735"
+         y="141.62767"
+         id="tspan2-4-0-7">Manual</tspan></text>
+    <g
+       id="g6"
+       transform="matrix(0.14864363,0,0,0.14864363,125.86767,151.70767)"
+       style="fill:#e5e5e5;fill-opacity:1;stroke:#808080;stroke-opacity:1;stroke-width:3.36374993;stroke-dasharray:none">
+      <path
+         d="m 252.765,500.47 26.229,-69.16 h 11.296 l -26.241,69.16 z"
+         id="path5"
+         style="fill:#e5e5e5;fill-opacity:1;stroke:#808080;stroke-opacity:1;stroke-width:3.36374993;stroke-dasharray:none" />
+      <path
+         d="m 302.841,485.843 v -12.241 l 20.036,-12.085 V 461.2 l -20.036,-12.086 v -12.24 l 31.171,19.875 v 9.22 z"
+         id="path6"
+         style="fill:#e5e5e5;fill-opacity:1;stroke:#808080;stroke-opacity:1;stroke-width:3.36374993;stroke-dasharray:none" />
+    </g>
   </g>
 </svg>

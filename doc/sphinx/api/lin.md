@@ -1,20 +1,20 @@
 ---
-title: LIN: Linear Procedures
+title: "LIN: Linear Procedures"
 ---
 
-# Overview
+# LIN: Linear Procedures
 
 This is the API documentation for all linear procedures (relying heavily on linear algebra).
 
-[TOC]
+:::{note}
+The corresponding auto-documentation for the module can be found [here](../src/fsml_lin.rst).
+:::
 
+## Principal Component Analysis
 
-<br>
-# Principal Component Analysis
+### `fsml_pca`
 
-## `fsml_pca`
-
-### Description
+#### Description
 Principal Component Analysis (PCA) is a procedure to reduce the dimensionality
 of multivariate data by identifying a set of orthogonal vectors (eigenvectores)
 that represent directions of maximum variance in the dataset.
@@ -29,18 +29,18 @@ The PCA procedure calls the EOF procedures with weights (`wt`) set to *1.0*,
 and matrix options set to `opt = 0` to force the use of the covariance matrix
 to be comparable to other common implementations of a PCA (e.g., Python sklearn).
 
-The covariance matrix \( \mathbf{C} \) is computed as:
+The covariance matrix {math}`\mathbf{C}` is computed as:
 $$
 \mathbf{C} = \frac{1}{m - 1} \mathbf{X}^\top \mathbf{X}
 $$
-where \( \mathbf{X} \) is the preprocessed (centred and optionally standardised) data matrix,
-and \( m \) is the number of observations (rows in `x`).
+where {math}`\mathbf{X}` is the preprocessed (centred and optionally standardised) data matrix,
+and {math}`m` is the number of observations (rows in `x`).
 
 A symmetric eigen-decomposition is then performed:
 $$
 \mathbf{C} \mathbf{E} = \mathbf{E} \Lambda
 $$
-where \( \mathbf{E} \) contains the EOFs (`ev`), and \( \Lambda \) is a diagonal matrix
+where {math}`\mathbf{E}` contains the EOFs (`ev`), and {math}`\Lambda` is a diagonal matrix
 of eigenvalues (`ew`).
 
 The principal components or scores (PCs, `pc`) are given by:
@@ -54,21 +54,21 @@ The explained variance (`r2`) for each component is computed as a fraction:
 $$
 r^2_j = \frac{\lambda_j}{\sum_k \lambda_k}
 $$
-where \( j \) is the PC index, and \( k \) spans all retained eigenvalues,
+where {math}`j` is the PC index, and {math}`k` spans all retained eigenvalues,
 representing all principal components that explain variability in the data.
 
 **Note:** This procedure uses `eigh` from the `stdlib_linalg` module to compute
 eigenvalues and eigenvectors of the symmetric covariance matrix.
 
-@note
+:::{note}
 The procesure has no pure equivalent, because it relies on an
 impure procedure for eigen-decomposition (`eigh`).
-@endnote
+:::
 
-### Syntax
-`call` [[fsml(module):fsml_pca(interface)]]`(x, nd, nv, pc, ev, ew [, r2])`
+#### Syntax
+`call fsml_pca(x, nd, nv, pc, ev, ew [, r2])`
 
-### Parameters
+#### Parameters
 `x`: A rank-2 array of type `real` with dimensions `nd`, `nv`.
 
 `nd`: A scalar of type `integer`.
@@ -77,7 +77,7 @@ impure procedure for eigen-decomposition (`eigh`).
 
 Invalid argument values will result in the return of a sentinel value.
 
-### Returns
+#### Returns
 `pc`: A rank-2 array of type `real` (same type as `x`) with dimensions `nd`, `nv`.
 
 `ev`: A rank-2 array of type `real` (same type as `x`) with dimensions `nv`, `nv`.
@@ -87,12 +87,11 @@ Invalid argument values will result in the return of a sentinel value.
 `r2`: An optional return and rank-1 array of type `real`.
 
 
-<br>
-# Empirical Orthogonal Functions
+## Empirical Orthogonal Functions
 
-## `fsml_eof`
+### `fsml_eof`
 
-### Description
+#### Description
 Empirical Orthogonal Function (EOF) analysis is a procedure to reduce the dimensionality
 of multivariate data by identifying a set of orthogonal vectors (EOFs or eigenvectores)
 that represent directions of maximum variance in the dataset.
@@ -107,15 +106,15 @@ discretised in time and space. Rows (`nd`) and columns (`nv`) can therefore be i
 as time and space dimensions, respectively. EOF analysis allows for geographical weighting,
 which translates to column-wise weighting prior to analysis in the procedure.
 Weights can be set by bassing the rank-1 array `wt` of dimension `nv`. If this optional
-argument is not passed, the procedure will default to equal weights of value \( wt=1/n \).
+argument is not passed, the procedure will default to equal weights of value {math}`wt=1/n`.
 It is numerically more stable than *1.0*, which is the default for many implementations of a PCA.
 
-After the weighting is applied, the covariance or correlation matrix \( \mathbf{C} \) is computed:
+After the weighting is applied, the covariance or correlation matrix {math}`\mathbf{C}` is computed:
 $$
 \mathbf{C} = \frac{1}{m - 1} \mathbf{X}^\top \mathbf{X}
 $$
-where \( \mathbf{X} \) is the preprocessed (centred and optionally standardised) data matrix,
-and \( m \) is the number of observations (rows `nd` in `x`).
+where {math}`\mathbf{X}` is the preprocessed (centred and optionally standardised) data matrix,
+and {math}`m` is the number of observations (rows `nd` in `x`).
 The value of the optional argument `opt` determines if the covariance matrix (`opt = 0`) or
 correlation matrix (`opt = 1`) is constructed. If the argument is not passed, the procedure will
 default to the use of the covariance matrix, as is the standard for a regular PCA.
@@ -124,7 +123,7 @@ A symmetric eigen-decomposition is then performed:
 $$
 \mathbf{C} \mathbf{E} = \mathbf{E} \Lambda
 $$
-where \( \mathbf{E} \) contains the EOFs (`eof`), and \( \Lambda \) is a diagonal matrix
+where {math}`\mathbf{E}` contains the EOFs (`eof`), and {math}`\Lambda` is a diagonal matrix
 of eigenvalues (`ew`).
 
 The principal components or scores (PCs, `pc`) are given by:
@@ -138,7 +137,7 @@ The explained variance (`r2`) for each component is computed as a fraction:
 $$
 r^2_j = \frac{\lambda_j}{\sum_k \lambda_k}
 $$
-where \( j \) is the PC index, and \( k \) spans all retained eigenvalues,
+where {math}`j` is the PC index, and {math}`k` spans all retained eigenvalues,
 representing all principal components that explain variability in the data.
 
 EOFs may optionally be scaled (`eof_scaled`) for more convenient plotting:
@@ -149,15 +148,15 @@ $$
 **Note:** This procedure uses `eigh` from the `stdlib_linalg` module to compute
 eigenvalues and eigenvectors of the symmetric covariance or correlation matrix.
 
-@note
+:::{note}
 The procesure has no pure equivalent, because it relies on an
 impure procedure for eigen-decomposition (`eigh`).
-@endnote
+:::
 
-### Syntax
-`call` [[fsml(module):fsml_eof(interface)]]`(x, nd, nv, pc, eof, ew [, opt, wt, r2, eof_scaled])`
+#### Syntax
+`call fsml_eof(x, nd, nv, pc, eof, ew [, opt, wt, r2, eof_scaled])`
 
-### Parameters
+#### Parameters
 `x`: A rank-2 array of type `real` with dimensions `nd`, `nv`.
 
 `nd`: A scalar of type `integer`.
@@ -170,7 +169,7 @@ impure procedure for eigen-decomposition (`eigh`).
 
 Invalid argument values will result in the return of a sentinel value.
 
-### Returns
+#### Returns
 `pc`: A rank-2 array of type `real` (same type as `x`) with dimensions `nd`, `nv`.
 
 `eof`: A rank-2 array of type `real` (same type as `x`) with dimensions `nv`, `nv`.
@@ -183,12 +182,11 @@ Invalid argument values will result in the return of a sentinel value.
 with dimensions `nv`, `nv`.
 
 
-<br>
-# Linear Discriminant Analysis (2-Class)
+## Linear Discriminant Analysis (2-Class)
 
-## `fsml_lda_2class`
+### `fsml_lda_2class`
 
-### Description
+#### Description
 The 2-class multivariate Linear Discriminant Analysis (LDA) is a statistical
 procedure for classification and the investigation and explanation of differences
 between two groups (or classes) with regard to their attribute variables.
@@ -202,24 +200,24 @@ $$
 Y = \nu_0 + \nu_1 X_1 + \nu_2 X_2 + \dots + \nu_m X_m + \dots + \nu_M X_M
 $$
 
-where \( Y \) is the discriminant function, \( X_m (m=1...M) \) are the attribute
-variables used in evaluating the differences between the groups, \( nu_m (m=1...M) \)
-are the discriminant coefficients associated with each variable, \( M \) (`nv`) is
-the number of variables, and \( \nu_0 \) is the y-intercept.
+where {math}`Y` is the discriminant function, {math}`X_m (m=1...M)` are the attribute
+variables used in evaluating the differences between the groups, {math}`nu_m (m=1...M)`
+are the discriminant coefficients associated with each variable, {math}`M` (`nv`) is
+the number of variables, and {math}`\nu_0` is the y-intercept.
 (**Note**: Mathematically, it is analogous to a multivariate linear regression function.)
 
-Each attribute variable \( X_m \) contains elements \( x_{mn} (n=1…N) \) (`x`), where
-\( N \) (`nd`) is the number of elements in each group. Each element is associated with a
-discriminant value \( y_n \) described by:
+Each attribute variable {math}`X_m` contains elements {math}`x_{mn} (n=1…N)` (`x`), where
+{math}`N` (`nd`) is the number of elements in each group. Each element is associated with a
+discriminant value {math}`y_n` described by:
 
 $$
 y_n = \nu_1 x_{1n} + \nu_2 x_{2n} + \dots + \nu_m x_{mn} + \dots + \nu_M x_{Mn}
 $$
 
-Geometrically, this can be visualised as elements \( y_n \) being projected on the
-discriminant axis \( Y \). The optimal discriminant function is then determined by
+Geometrically, this can be visualised as elements {math}`y_n` being projected on the
+discriminant axis {math}`Y`. The optimal discriminant function is then determined by
 finding an axis, on which the projected elements for the two groups are best separated.
-The best separation is given by maximising the discriminant criterion \( \Gamma \) (`g`),
+The best separation is given by maximising the discriminant criterion {math}`\Gamma` (`g`),
 a signal to noise ratio, so that:
 
 $$
@@ -229,7 +227,7 @@ $$
 \rightarrow \max
 $$
 
-where \( n_1 \) and \( n_2 \) are the number of elements in groups \( G1 \) and \( G2 \),
+where {math}`n_1` and {math}`n_2` are the number of elements in groups {math}`G1` and {math}`G2`,
 respectively. The procedure assumes that these are the same (`nd`) and only accepts 2 groups (`nc = 2`).
 
 The discriminant coefficients are then standardised (`sa`) using the standard deviations
@@ -244,15 +242,15 @@ between the groups.
 
 **Note:** This procedure uses `eigh` from the `stdlib_linalg` module.
 
-@note
+:::{note}
 The procesure has no pure equivalent, because it relies on an
 impure procedure for eigen-decomposition (`eigh`).
-@endnote
+:::
 
-### Syntax
-`call` [[fsml(module):fsml_lda_2class(interface)]]`(x, nd, nv, nc, sa, g, score [, mh])`
+#### Syntax
+`call fsml_lda_2class(x, nd, nv, nc, sa, g, score [, mh])`
 
-### Parameters
+#### Parameters
 `x`: A rank-3 array of type `real` with dimensions `nd`, `nv`, `nc`.
 
 `nd`: A scalar of type `integer`.
@@ -263,7 +261,7 @@ impure procedure for eigen-decomposition (`eigh`).
 
 Invalid argument values will result in the return of a sentinel value.
 
-### Returns
+#### Returns
 `sa`: A rank-1 array of type `real` and dimension `nv`.
 
 `g`: A scalar of type `real`.
@@ -273,12 +271,11 @@ Invalid argument values will result in the return of a sentinel value.
 `mh`: An optional return and scalar of type `real`
 
 
-<br>
-# Ordinary Least Squares Regression
+## Ordinary Least Squares Regression
 
-## `fsml_ols`
+### `fsml_ols`
 
-### Description
+#### Description
 The multiple linear Ordinary Least Squares (OLS) regression models the relationship
 or linear dependence between a dependent (predictand) variable and and one or more
 independent (predictor) variables. The procedure estimates the linear regression
@@ -290,9 +287,9 @@ $$
 y = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + \dots + \beta_m x_m + \dots + \beta_M x_M
 $$
 
-where \( y \) is the predictand variable, \( x_m \ (m = 1 \dots M) \) are the predictor variables (`x`)
-with `nd` observations, \( \beta_0 \) is the y-intercept (`b0`), \( \beta_m \ (m = 1 \dots M) \) (`b`)
-are the regression coefficients, and \( M \) (`nv`) is the number of predictors (excluding the intercept).
+where {math}`y` is the predictand variable, {math}`x_m \ (m = 1 \dots M)` are the predictor variables (`x`)
+with `nd` observations, {math}`\beta_0` is the y-intercept (`b0`), {math}`\beta_m \ (m = 1 \dots M)` (`b`)
+are the regression coefficients, and {math}`M` (`nv`) is the number of predictors (excluding the intercept).
 
 The subroutine constructs a full matrix internally by prepending a column of ones to account for
 the intercept. The regression coefficients are estimated as:
@@ -301,10 +298,10 @@ $$
 \hat{\beta} = (X^\top X)^{-1} X^\top y
 $$
 
-where \( X \) is the extended design matrix including the intercept term.
+where {math}`X` is the extended design matrix including the intercept term.
 
-The coefficient of determination \( R^2 \) (`r2`) which represents the proportion of the total
-variance of \( y \)  (`y`) explained by the predictors. The predicted values (`y_hat`),
+The coefficient of determination {math}`R^2` (`r2`) which represents the proportion of the total
+variance of {math}`y`  (`y`) explained by the predictors. The predicted values (`y_hat`),
 standard errors (`se`) of the coefficients, and the covariance matrix of the predictors (`cov_b`)
 can optionally be returned by the procedure, too.
 
@@ -312,15 +309,15 @@ can optionally be returned by the procedure, too.
 
 **Note:** The intercept and predictor coefficients are computed separately and returned explicitly.
 
-@note
+:::{note}
 The procesure has no pure equivalent, because it relies on an
 impure procedure for eigen-decomposition (`eigh`).
-@endnote
+:::
 
-### Syntax
-`call` [[fsml(module):fsml_ols(interface)]]`(x, y, nd, nv, b0, b, r2 [, y_hat, se, covb])`
+#### Syntax
+`call fsml_ols(x, y, nd, nv, b0, b, r2 [, y_hat, se, covb])`
 
-### Parameters
+#### Parameters
 `x`: A rank-2 array of type `real` with dimensions `nd`, `nv`.
 
 `y`: A rank-1 array of type `real` with dimension `nd`.
@@ -331,7 +328,7 @@ impure procedure for eigen-decomposition (`eigh`).
 
 Invalid argument values will result in the return of a sentinel value.
 
-### Returns
+#### Returns
 `b0`: A scalar of type `real`.
 
 `b`: A rank-1 array of type `real` with dimension `nv`.
@@ -345,12 +342,11 @@ Invalid argument values will result in the return of a sentinel value.
 `cov_b` An optional return and rank-2 array of type `real` with dimensions `nv`, `nv`.
 
 
-<br>
-# Ridge Regression
+## Ridge Regression
 
-## `fsml_ridge`
+### `fsml_ridge`
 
-### Description
+#### Description
 The multiple linear Ridge regression models the relationship
 or linear dependence between a dependent (predictand) variable and one or more
 independent (predictor) variables, incorporating a penalty term on the size of the
@@ -362,7 +358,7 @@ $$
 \hat{\beta} = (X^\top X + \lambda I)^{-1} X^\top y
 $$
 
-where \( \lambda \) (`lambda`) is the ridge penalty parameter, and \( I \) is the
+where {math}`\lambda` (`lambda`) is the ridge penalty parameter, and {math}`I` is the
 identity matrix with the first diagonal element corresponding to the intercept set to zero
 (no penalty on intercept).
 
@@ -372,13 +368,13 @@ $$
 y = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + \dots + \beta_m x_m + \dots + \beta_M x_M
 $$
 
-where \( y \) is the predictand variable, \( x_m \ (m = 1 \dots M) \) are the predictor variables (`x`)
-with `nd` observations, \( \beta_0 \) is the y-intercept (`b0`), \( \beta_m \ (m = 1 \dots M) \) (`b`)
-are the ridge regression coefficients, and \( M \) (`nv`) is the number of predictors
+where {math}`y` is the predictand variable, {math}`x_m \ (m = 1 \dots M)` are the predictor variables (`x`)
+with `nd` observations, {math}`\beta_0` is the y-intercept (`b0`), {math}`\beta_m \ (m = 1 \dots M)` (`b`)
+are the ridge regression coefficients, and {math}`M` (`nv`) is the number of predictors
 (excluding the intercept).
 
 The subroutine constructs a full matrix internally by prepending a column of ones to account for
-the intercept. The coefficient of determination \( R^2 \) (`r2`), predicted values (`y_hat`),
+the intercept. The coefficient of determination {math}`R^2` (`r2`), predicted values (`y_hat`),
 ridge-adjusted standard errors (`se`) of the coefficients, and the ridge-adjusted covariance
 matrix of the predictors (`cov_b`) can optionally be returned. The covariance matrix and standard
 errors are adjusted for the ridge penalty as:
@@ -387,19 +383,19 @@ $$
 \mathrm{cov}(\hat{\beta}) = \sigma^2 (X^\top X + \lambda I)^{-1} X^\top X (X^\top X + \lambda I)^{-1}
 $$
 
-where \( \sigma^2 \) is the residual variance estimate.
+where {math}`\sigma^2` is the residual variance estimate.
 
 **Note:** This procedure uses `eigh` from the `stdlib_linalg` module.
 
-@note
+:::{note}
 The procesure has no pure equivalent, because it relies on an
 impure procedure for eigen-decomposition (`eigh`).
-@endnote
+:::
 
-### Syntax
-`call` [[fsml(module):fsml_ridge(interface)]]`(x, y, nd, nv, lambda, b0, b, r2 [, y_hat, se, covb])`
+#### Syntax
+`call fsml_ridge(x, y, nd, nv, lambda, b0, b, r2 [, y_hat, se, covb])`
 
-### Parameters
+#### Parameters
 `x`: A rank-2 array of type `real` with dimensions `nd`, `nv`.
 
 `y`: A rank-1 array of type `real` with dimension `nd`.
@@ -412,7 +408,7 @@ impure procedure for eigen-decomposition (`eigh`).
 
 Invalid argument values will result in the return of a sentinel value.
 
-### Returns
+#### Returns
 `b0`: A scalar of type `real`.
 
 `b`: A rank-1 array of type `real` with dimension `nv`.
@@ -426,12 +422,11 @@ Invalid argument values will result in the return of a sentinel value.
 `cov_b`: An optional return and rank-2 array of type `real` with dimensions `nv`, `nv`.
 
 
-<br>
-# Manhattan Distance
+## Manhattan Distance
 
-## `fsml_manhattan`
+### `fsml_manhattan`
 
-### Description
+#### Description
 Computes the Manhattan (L1) distance between two input feature vectors `x` and `y`.
 
 The Manhattan distance is defined as:
@@ -440,26 +435,25 @@ $$
 D_{L1}(x, y) = \sum_{i=1}^{n} |x_i - y_i|
 $$
 
-where \(n \) is the length of the vectors. Vectors `x` and `y` must be the same length.
+where {math}`n` is the length of the vectors. Vectors `x` and `y` must be the same length.
 
-### Syntax
-`dist =` [[fsml(module):fsml_manhattan(interface)]]`(x, y)`
+#### Syntax
+`dist = fsml_manhattan(x, y)`
 
-### Parameters
+#### Parameters
 `x`: A rank-1 array of type `real` with dimension `n`.
 
 `y`: A rank-1 array of type `real` with dimension `n`.
 
-### Returns
+#### Returns
 `dist`: A scalar of type `real`.
 
 
-<br>
-# Chebyshev Distance
+## Chebyshev Distance
 
-## `fsml_chebyshev`
+### `fsml_chebyshev`
 
-### Description
+#### Description
 Computes the Chebyshev (L∞) distance (or "chessboard distance") between two 
 input feature vectors `x` and `y`.
 
@@ -469,26 +463,25 @@ $$
 D_{L\infty}(x, y) = \max_{1<i<n} \left| x_i - y_i \right|
 $$
 
-where \(n \) is the length of the vectors. Vectors `x` and `y` must be the same length.
+where {math}`n` is the length of the vectors. Vectors `x` and `y` must be the same length.
 
-### Syntax
-`dist =` [[fsml(module):fsml_chebyshev(interface)]]`(x, y)`
+#### Syntax
+`dist = fsml_chebyshev(x, y)`
 
-### Parameters
+#### Parameters
 `x`: A rank-1 array of type `real` with dimension `n`.
 
 `y`: A rank-1 array of type `real` with dimension `n`.
 
-### Returns
+#### Returns
 `dist`: A scalar of type `real`.
 
 
-<br>
-# Euclidean Distance
+## Euclidean Distance
 
-## `fsml_euclidean`
+### `fsml_euclidean`
 
-### Description
+#### Description
 Computes the Euclidean (L2) distance between two input feature vectors `x` and `y`.
 
 The Euclidean distance is defined as:
@@ -497,26 +490,25 @@ $$
 D_{L2}(x, y) = \sqrt{\sum_{i=1}^{n} (x_i - y_i)^2}
 $$
 
-where \(n \) is the length of the vectors. Vectors `x` and `y` must be the same length.
+where {math}`n` is the length of the vectors. Vectors `x` and `y` must be the same length.
 
-### Syntax
-`dist =` [[fsml(module):fsml_euclidean(interface)]]`(x, y)`
+#### Syntax
+`dist = fsml_euclidean(x, y)`
 
-### Parameters
+#### Parameters
 `x`: A rank-1 array of type `real` with dimension `n`.
 
 `y`: A rank-1 array of type `real` with dimension `n`.
 
-### Returns
+#### Returns
 `dist`: A scalar of type `real`.
 
 
-<br>
-# Mahalanobis Distance
+## Mahalanobis Distance
 
-## `fsml_mahalanobis`
+### `fsml_mahalanobis`
 
-### Description
+#### Description
 Computes the Mahalanobis distance between two input feature vectors `x` and `y`.
 If a covariance matrix `cov` is provided, it is used directly in the calculation.
 Otherwise, the procedure estimates the covariance matrix from the two-sample dataset
@@ -529,7 +521,7 @@ $$
 D_M(x, y) = \sqrt{ (x - y)^\top \Sigma^{-1} (x - y) }
 $$
 
-where \( \Sigma \) is the covariance matrix. The inverse is applied via
+where {math}`\Sigma` is the covariance matrix. The inverse is applied via
 the Cholesky decomposition for numerical stability.
 
 **Note:** If passed, the covariance matrix (`cov`) must be positive definite
@@ -537,24 +529,22 @@ for the factorisation to succeed.
 
 **Note:** This procedure uses `chol` from the `stdlib_linalg` module.
 
-### Syntax
-`dist =` [[fsml(module):fsml_mahalanobis(interface)]]`(x, y [, cov])`
+#### Syntax
+`dist = fsml_mahalanobis(x, y [, cov])`
 
-### Parameters
+#### Parameters
 `x`: A rank-1 array of type `real` with dimension `m`.
 
 `y`: A rank-1 array of type `real` with dimension `m`.
 
 `cov`: An optional rank-2 array of type `real` with dimensions `m`, `m`.
 
-### Returns
+#### Returns
 `dist`: A scalar of type `real`.
 
 
-<br>
-# Examples
+## Examples
 
-```fortran
-{!example/example_lin.f90!}
+```{literalinclude} ../../../example/example_lin.f90
+:language: fortran
 ```
-

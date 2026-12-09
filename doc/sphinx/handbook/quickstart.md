@@ -2,18 +2,15 @@
 title: Quick Start
 ---
 
-# About this Guide
+# Quick Start
 
 This guide lets you jump right into the action with minimal preparation.
 
-@note If you already have the latest `GFortran` or `LFortran` compiler and `FPM`
-, you can continue [here](./quickstart.html#get-the-code). @endnote
+:::{note}
+If you already have the latest `GFortran` or `LFortran` compiler and `FPM`, you can continue [here](./quickstart.md#get-the-code).
+:::
 
-[TOC]
-
-
-<br>
-# Get the Tools
+## Get the Tools
 
 ### Environment manager (recommended)
 
@@ -24,7 +21,7 @@ the latest versions of all required packages from the `conda-forge`
 channel. Once conda is installed, add the channel, then create a new
 environment and activate it:
 
-```
+```bash
 conda config --add channels conda-forge
 conda create -n fsml_session
 conda activate fsml_session
@@ -41,7 +38,7 @@ extensions are used).
 you're just looking for a smooth experience, GFortran
 is your choice. You can install GFortran with conda as follows:
 
-```
+```bash
 conda install -c conda-forge gfortran
 ```
 **LFortran** is a new, interactive compiler that is still under heavy
@@ -49,12 +46,9 @@ development. If you're looking to use `FSML` interactively and you're
 comfortable with the occasional tinkering (and bug reporting to help improve LFortran!),
 LFortran is your choice. You can get LFortran with as follows:
 
-```
+```bash
 conda install -c conda-forge lfortran
 ```
-@note
-LFortran is currently not an option, as it fails to compile `stdlib`.
-@endnote
 
 
 ### FPM
@@ -64,29 +58,12 @@ setup and manage your fortran projects easily. It is modelled after Rust's
 Cargo, and many modern Fortran projects, like `FSML`, are offered as FPM
 packages. The following will install FPM with conda:
 
-```
+```bash
 conda install -c conda-forge fpm
 ```
 
-### FORD (optional)
 
-[FORD (FORtran Documenter)](https://forddocs.readthedocs.io/en/stable/) is a
-tool that lets you document your Fortran code easily. `FSML`'s documentation is
-generated with FORD. If you wish to change and document the code, add
-documentation, or regenerate documentation, you can get FORD with conda:
-
-```
-conda install -c conda-forge ford
-```
-To generate `FSML`'s documentation, navigate to the folder containing `doc.md` and
-simply run:
-
-```
-ford doc.md
-```
-
-<br>
-# Get the Code
+## Get the Code
 
 ### Download and build with FPM
 
@@ -99,8 +76,7 @@ can be listed as a dependency and will be downloaded and compiled automatically
 If you prefer to compile or use `FSML` any other way, you can directly [download the source code](https://github.com/sebastian-mutz/fsml/archive/refs/heads/master.zip) or visit the [GitHub repository](https://github.com/sebastian-mutz/fsml).
 
 
-<br>
-# Project Setup
+## Project Setup
 
 This guide assumes you already know how to set up a project with `FPM`. See the [FPM tutorial](https://fpm.fortran-lang.org/tutorial/index.html) for more details if you need an introduction to fpm - it's quick and easy to learn!
 
@@ -143,12 +119,12 @@ fpm run
 This will compile fsml alongside your own project and execure the programme! By default, it will use the `GFortran` compiler. If you want to use `LFortran` instead, run:
 
 ```
-fpm run --compiler lfortran
+fpm run --compiler lfortran -flag "--legacy-array-sections"
 ```
 
-# Caveats
+## Caveats
 
-## Precision: `real` kinds
+### Precision: `real` kinds
 
 `FSML` uses double precision (real64) by default. It is written to allow the user to change `real` precision project-wide by changing the working precision (wp) in the `fsml_ini` module. However, since it uses `stdlib`'s linear algebra procedures that are are currently only available for double precision, `FSML` is limited to the same kind. The data type in your `FSML` application should match this. Make sure you import it and declare your reals accordingly:
 
@@ -156,16 +132,15 @@ fpm run --compiler lfortran
 use iso_fortran_env, only: real64
 real(real64) :: my_variable
 ```
-## Precision: use of intrinsics
+### Precision: use of intrinsics
 
 `FSML` uses the intrinsic `sum` function, which uses the naive summation method. While this is perfectly suitable for most research applications, it is more prone to accumulating rounding errors than Kahan summation, for example. For specific applications and data types, it can create problems. Caution is advised.
 
-## LFortran support
+### LFortran support
 
 `FSML` is developed to support compilation with the LFortran compiler. However, `FSML` uses several `stdlib` procedures, so the successful compilation of `FSML` is conditional on the successful compilation of `stdlib`. Since both are still under heavy development, this may fail at times. If reliability is a priority for your project, it is recommended that you use `gfortran` instead (for now).
 
-<br>
-# Examples
+## Examples
 
 ### Statistical Distribution Functions
 
