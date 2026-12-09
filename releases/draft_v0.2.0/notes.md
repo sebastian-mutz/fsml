@@ -14,6 +14,10 @@ The following has changed since the last release (v0.1.0):
 - [x] Fixed gamma distribution loc bug and removed redundant arg checks in pure procedure ([f578d27](https://github.com/sebastian-mutz/fsml/commit/f578d27fba2518bb9b0f66056f2a59fb233fbf25)) [contributed by @sebastian-mutz]
 
 
+### Documentation System
+- [x] The project has migrated to sphinx as a documentation system. It now uses Fortran-lang's [sphinx-fortran-domain](https://github.com/fortran-lang/sphinx-fortran-domain). [53473d5](https://github.com/sebastian-mutz/fsml/commit/53473d53482c8f1c6a0323f6054f36a199035734) [contributed by @sebastian-mutz]
+
+
 ### New Features
 
 #### LIN module
