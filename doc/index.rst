@@ -15,7 +15,7 @@ Get Started
       :link: handbook/index
       :link-type: doc
 
-      This is the manual for the software. It includes a information about the library, a tutorial, a contributor guide, and more.
+      This is the manual for the software. It includes information about the library, a tutorial, a contributor guide, and more.
 
    .. grid-item-card:: API Reference
       :img-top: media/fig/FSML_api.png
@@ -23,7 +23,7 @@ Get Started
       :link: api/index
       :link-type: doc
 
-      This is the API documentation. It includes in-depth descriptions of all procedures and how to use them.
+      This is the API documentation. It includes detailed descriptions of all procedures and how to use them.
 
    .. grid-item-card:: Modules
       :img-top: media/fig/FSML_mod.png

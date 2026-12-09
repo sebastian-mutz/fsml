@@ -126,13 +126,13 @@ fpm run --compiler lfortran -flag "--legacy-array-sections"
 
 ### Precision: `real` kinds
 
-`FSML` uses double precision (real64) by default. It is written to allow the user to change `real` precision project-wide by changing the working precision (wp) in the `fsml_ini` module. However, since it uses `stdlib`'s linear algebra procedures that are are currently only available for double precision, `FSML` is limited to the same kind. The data type in your `FSML` application should match this. Make sure you import it and declare your reals accordingly:
+`FSML` uses double precision (real64) by default. It is written to allow the user to change `real` precision project-wide by changing the working precision (wp) in the `fsml_ini` module. However, since it uses `stdlib`'s linear algebra procedures that currently only support double precision, `FSML` is limited to the same kind. The data type in your `FSML` application should match this. Make sure you import it and declare your reals accordingly:
 
 ```Fortran
 use iso_fortran_env, only: real64
 real(real64) :: my_variable
 ```
-### Precision: use of intrinsics
+### Use of intrinsics
 
 `FSML` uses the intrinsic `sum` function, which uses the naive summation method. While this is perfectly suitable for most research applications, it is more prone to accumulating rounding errors than Kahan summation, for example. For specific applications and data types, it can create problems. Caution is advised.
 
