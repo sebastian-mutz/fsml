@@ -1,5 +1,7 @@
-FSML Documentation
-==================
+Fortran Statistics & Machine Learning
+=====================================
+
+
 
 Get Started
 -----------
