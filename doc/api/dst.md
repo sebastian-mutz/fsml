@@ -22,7 +22,7 @@ $$ f(x) = \frac{1}{\sigma \cdot \sqrt{2 \cdot \pi}} e^{ -\frac{1}{2} \cdot \left
 The location parameter {math}`\mu` (`mu`) and scale parameter {math}`\sigma` (`sigma`) are optional arguments.
 
 #### Syntax
-`result = fsml_norm_pdf(x [, mu, sigma])`
+`result = fsml_norm_pdf(x [, mu, sigma, logscale])`
 
 #### Parameters
 `x`: A scalar of type `real`.
@@ -30,6 +30,8 @@ The location parameter {math}`\mu` (`mu`) and scale parameter {math}`\sigma` (`s
 `mu`: An optional argument and scalar of type `real`. It will default to *0.0* if not passed.
 
 `sigma`: An optional argument and positive scalar of type `real`. If passed, it must be non-zero positive. It will default to *1.0* if not passed.
+
+`logscale`: An optional argument of type `logical`. If passed, the procedure returns the log density. It is recommended for greater numerical stability.
 
 Invalid argument values will result in the return of a sentinel value (NaN).
 
@@ -105,7 +107,7 @@ where  {math}`v` = degrees of freedom (`df`) and {math}`\Gamma` is the gamma fun
 The location parameter {math}`\mu` (`mu`) and scale parameter {math}`\sigma` (`sigma`) are optional arguments.
 
 #### Syntax
-`result = fsml_t_pdf(x, df [, mu, sigma])`
+`result = fsml_t_pdf(x, df [, mu, sigma, logscale])`
 
 #### Parameters
 `x`: A scalar of type `real`.
@@ -115,6 +117,8 @@ The location parameter {math}`\mu` (`mu`) and scale parameter {math}`\sigma` (`s
 `mu`: An optional argument and scalar of type `real`. It will default to *0.0* if not passed.
 
 `sigma`: An optional argument and positive scalar of type `real`. If passed, it must be non-zero positive. It will default to *1.0* if not passed.
+
+`logscale`: An optional argument of type `logical`. If passed, the procedure returns the log density. It is recommended for greater numerical stability.
 
 Invalid argument values will result in the return of a sentinel value (NaN).
 
@@ -197,7 +201,7 @@ The scale parameters {math}`\alpha` (`alpha`) and {math}`\beta` (`beta`) and the
 
 
 #### Syntax
-`result = fsml_gamma_pdf(x [, alpha, beta, loc])`
+`result = fsml_gamma_pdf(x [, alpha, beta, loc, logscale])`
 
 #### Parameters
 `x`: A scalar of type `real`.
@@ -207,6 +211,8 @@ The scale parameters {math}`\alpha` (`alpha`) and {math}`\beta` (`beta`) and the
 `beta`: An optional argument and positive scalar of type `real`. If passed, it must be non-zero positive. It will default to *1.0* if not passed.
 
 `loc`:  A scalar of type `real`.
+
+`logscale`: An optional argument of type `logical`. If passed, the procedure returns the log density. It is recommended for greater numerical stability.
 
 Invalid argument values will result in the return of a sentinel value (NaN).
 
@@ -282,7 +288,7 @@ $$ f(x) = \lambda \cdot e^{-\lambda \cdot x}, \quad x \geq 0, \ \lambda > 0 $$
 The rate parameter {math}`\lambda` (`lambda`) and location parameter (`loc`) are optional arguments. The location parameter will shift the distribution in the manner that {math}`\mu` does for the normal distribution.
 
 #### Syntax
-`result = fsml_exp_pdf(x [, lambda, loc])`
+`result = fsml_exp_pdf(x [, lambda, loc, logscale])`
 
 #### Parameters
 `x`: A scalar of type `real`.
@@ -290,6 +296,8 @@ The rate parameter {math}`\lambda` (`lambda`) and location parameter (`loc`) are
 `lambda`: An optional argument and positive scalar of type `real`. If passed, it must be non-zero positive. It will default to *1.0* if not passed.
 
 `loc`:  A scalar of type `real`.
+
+`logscale`: An optional argument of type `logical`. If passed, the procedure returns the log density. It is recommended for greater numerical stability.
 
 Invalid argument values will result in the return of a sentinel value (NaN).
 
@@ -362,7 +370,7 @@ The procedure calculates the probability based on the provided parameters `x` an
 The location (`loc`) and scale parameter (`scale`) are optional arguments. The parameters `loc` and `scale` shift and scale the distribution, respectively, by a specified factor.
 
 #### Syntax
-`result = fsml_chi2_pdf(x, df [, loc, scale])`
+`result = fsml_chi2_pdf(x, df [, loc, scale, logscale])`
 
 #### Parameters
 `x`: A scalar of type `real`.
@@ -372,6 +380,8 @@ The location (`loc`) and scale parameter (`scale`) are optional arguments. The p
 `loc`: An optional argument and scalar of type `real`. It will default to *0.0* if not passed.
 
 `scale`: An optional argument and positive scalar of type `real`. If passed, it must be non-zero positive. It will default to *1.0* if not passed.
+
+`logscale`: An optional argument of type `logical`. If passed, the procedure returns the log density. It is recommended for greater numerical stability.
 
 Invalid argument values will result in the return of a sentinel value (NaN).
 
@@ -450,7 +460,7 @@ The procedure calculates the probability based on the provided parameters `x`, `
 The location (`loc`) and scale parameter (`scale`) are optional arguments. The parameters `loc` and `scale` shift and scale the distribution, respectively, by a specified factor.
 
 #### Syntax
-`result = fsml_f_pdf(x, d1, d2 [, loc, scale])`
+`result = fsml_f_pdf(x, d1, d2 [, loc, scale, logscale])`
 
 #### Parameters
 `x`: A scalar of type `real`.
@@ -462,6 +472,8 @@ The location (`loc`) and scale parameter (`scale`) are optional arguments. The p
 `loc`: An optional argument and scalar of type `real`. It will default to *0.0* if not passed.
 
 `scale`: An optional argument and positive scalar of type `real`. If passed, it must be non-zero positive. It will default to *1.0* if not passed.
+
+`logscale`: An optional argument of type `logical`. If passed, the procedure returns the log density. It is recommended for greater numerical stability.
 
 Invalid argument values will result in the return of a sentinel value (NaN).
 
@@ -543,7 +555,7 @@ The procedure calculates the probability based on the provided parameters `x` an
 The location (`mu`) and scale parameter (`sigma`) are optional arguments.
 
 #### Syntax
-`result = fsml_gpd_pdf(x, xi [, mu, sigma])`
+`result = fsml_gpd_pdf(x, xi [, mu, sigma, logscale])`
 
 #### Parameters
 `x`: A scalar of type `real`.
@@ -553,6 +565,8 @@ The location (`mu`) and scale parameter (`sigma`) are optional arguments.
 `mu`: An optional argument and scalar of type `real`. It will default to *0.0* if not passed.
 
 `sigma`: An optional argument and positive scalar of type `real`. If passed, it must be non-zero positive. It will default to *1.0* if not passed.
+
+`logscale`: An optional argument of type `logical`. If passed, the procedure returns the log density. It is recommended for greater numerical stability.
 
 Invalid argument values will result in the return of a sentinel value (NaN).
 
@@ -629,7 +643,7 @@ The procedure calculates the probability based on the provided parameter `x`.
 The location (`mu`) and scale parameter (`scale`) are optional arguments.
 
 #### Syntax
-`result = fsml_logistic_pdf(x, [, mu, scale])`
+`result = fsml_logistic_pdf(x, [, mu, scale, logscale])`
 
 #### Parameters
 `x`: A scalar of type `real`.
@@ -637,6 +651,8 @@ The location (`mu`) and scale parameter (`scale`) are optional arguments.
 `mu`: An optional argument and scalar of type `real`. It will default to *0.0* if not passed.
 
 `scale`: An optional argument and positive scalar of type `real`. If passed, it must be non-zero positive. It will default to *1.0* if not passed.
+
+`logscale`: An optional argument of type `logical`. If passed, the procedure returns the log density. It is recommended for greater numerical stability.
 
 Invalid argument values will result in the return of a sentinel value (NaN).
 
@@ -709,7 +725,7 @@ The procedure calculates the probability based on the provided parameter `x`.
 The scale (`alpha`), shape (`beta`) and location (`loc`) parameters are optional arguments.
 
 #### Syntax
-`result = fsml_llogistic_pdf(x, [, alpha, beta, loc])`
+`result = fsml_llogistic_pdf(x, [, alpha, beta, loc, logscale])`
 
 #### Parameters
 `x`: A scalar of type `real`.
@@ -719,6 +735,8 @@ The scale (`alpha`), shape (`beta`) and location (`loc`) parameters are optional
 `beta`: An optional argument and positive scalar of type `real`. If passed, it must be non-zero positive. It will default to *1.0* if not passed.
 
 `loc`: An optional argument and scalar of type `real`. It will default to *0.0* if not passed.
+
+`logscale`: An optional argument of type `logical`. If passed, the procedure returns the log density. It is recommended for greater numerical stability.
 
 Invalid argument values will result in the return of a sentinel value (NaN).
 
@@ -798,7 +816,7 @@ The location parameter {math}`\boldsymbol{\mu}` (`mu`) and covariance matrix {ma
 
 #### Syntax
 
-`result = fsml_mvnorm_pdf(x [, mu, sigma])`
+`result = fsml_mvnorm_pdf(x [, mu, sigma, logscale])`
 
 #### Parameters
 
@@ -807,6 +825,8 @@ The location parameter {math}`\boldsymbol{\mu}` (`mu`) and covariance matrix {ma
 `mu`: An optional argument and one-dimensional array of type `real`. It will default to a zero vector if not passed.
 
 `sigma`: An optional argument and two-dimensional array of type `real`. If passed, it must be symmetric and positive definite. It will default to an identity matrix if not passed.
+
+`logscale`: An optional argument of type `logical`. If passed, the procedure returns the log density. It is recommended for greater numerical stability.
 
 Invalid argument values will result in the return of a sentinel value (NaN).
 
