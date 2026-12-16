@@ -81,6 +81,12 @@ program main
   ! multivariate normal cdf
   print*, "mvnorm cdf", fsml_mvnorm_cdf([0.05_wp, 0.05_wp, 0.01_wp])
 
+  ! normal pdf and same from log density estimate
+  print*, "normal pdf (x=2): ",  &
+        & fsml_norm_pdf(2.0_wp, mu=0.0_wp, sigma=1.0_wp)
+  print*, "normal pdf (x=2) from log density: ",  &
+        & exp(fsml_norm_pdf(2.0_wp, mu=0.0_wp, sigma=1.0_wp, logscale=.true.))
+
 
   ! ---- pure procedure in do concurrent loop
 

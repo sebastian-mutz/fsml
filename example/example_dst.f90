@@ -26,6 +26,10 @@ program example_dst
   print*, fsml_norm_pdf(1.0_wp, mu=0.0_wp, sigma=1.0_wp)
   ! 0.24197072451914337
 
+  ! normal distribution pdf with x=1.0; computed from log density
+  print*, exp(fsml_norm_pdf(1.0_wp, mu=0.0_wp, sigma=1.0_wp, logscale=.true.))
+  ! 0.24197072451914337
+
   ! normal distribution pdf with x=0.5, mu=0.4 and sigma=1.2
   print*, fsml_norm_pdf(0.5_wp, mu=0.4_wp, sigma=1.2_wp)
   ! 0.33129955521528498
@@ -37,6 +41,9 @@ program example_dst
   ! normal distribution ppf with p=0.3, mu=0.0 and signma=1.0
   print*, fsml_norm_ppf(0.3_wp, mu=0.0_wp, sigma=1.0_wp)
   ! -0.52440051270878030
+
+
+
 
   print*
 

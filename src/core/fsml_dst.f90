@@ -28,34 +28,34 @@ module fsml_dst
   private
 
   ! declare public procedures
-  public :: f_dst_norm_pdf, f_dst_norm_pdf_core
+  public :: f_dst_norm_pdf, f_dst_norm_pdf_core, f_dst_norm_logpdf_core
   public :: f_dst_norm_cdf, f_dst_norm_cdf_core
   public :: f_dst_norm_ppf, f_dst_norm_ppf_core
-  public :: f_dst_t_pdf, f_dst_t_pdf_core
+  public :: f_dst_t_pdf, f_dst_t_pdf_core, f_dst_t_logpdf_core
   public :: f_dst_t_cdf, f_dst_t_cdf_core
   public :: f_dst_t_ppf, f_dst_t_ppf_core
-  public :: f_dst_gamma_pdf, f_dst_gamma_pdf_core
+  public :: f_dst_gamma_pdf, f_dst_gamma_pdf_core, f_dst_gamma_logpdf_core
   public :: f_dst_gamma_cdf, f_dst_gamma_cdf_core
   public :: f_dst_gamma_ppf, f_dst_gamma_ppf_core
   public :: f_dst_exp_pdf, f_dst_exp_pdf_core
   public :: f_dst_exp_cdf, f_dst_exp_cdf_core
   public :: f_dst_exp_ppf, f_dst_exp_ppf_core
-  public :: f_dst_chi2_pdf, f_dst_chi2_pdf_core
+  public :: f_dst_chi2_pdf, f_dst_chi2_pdf_core, f_dst_chi2_logpdf_core
   public :: f_dst_chi2_cdf, f_dst_chi2_cdf_core
   public :: f_dst_chi2_ppf, f_dst_chi2_ppf_core
-  public :: f_dst_f_pdf, f_dst_f_pdf_core
+  public :: f_dst_f_pdf, f_dst_f_pdf_core, f_dst_f_logpdf_core
   public :: f_dst_f_cdf, f_dst_f_cdf_core
   public :: f_dst_f_ppf, f_dst_f_ppf_core
-  public :: f_dst_gpd_pdf, f_dst_gpd_pdf_core
+  public :: f_dst_gpd_pdf, f_dst_gpd_pdf_core, f_dst_gpd_logpdf_core
   public :: f_dst_gpd_cdf, f_dst_gpd_cdf_core
   public :: f_dst_gpd_ppf, f_dst_gpd_ppf_core
-  public :: f_dst_logistic_pdf, f_dst_logistic_pdf_core
+  public :: f_dst_logistic_pdf, f_dst_logistic_pdf_core, f_dst_logistic_logpdf_core
   public :: f_dst_logistic_cdf, f_dst_logistic_cdf_core
   public :: f_dst_logistic_ppf, f_dst_logistic_ppf_core
-  public :: f_dst_llogistic_pdf, f_dst_llogistic_pdf_core
+  public :: f_dst_llogistic_pdf, f_dst_llogistic_pdf_core, f_dst_llogistic_logpdf_core
   public :: f_dst_llogistic_cdf, f_dst_llogistic_cdf_core
   public :: f_dst_llogistic_ppf, f_dst_llogistic_ppf_core
-  public :: f_dst_mvnorm_pdf, f_dst_mvnorm_pdf_core
+  public :: f_dst_mvnorm_pdf, f_dst_mvnorm_pdf_core, f_dst_mvnorm_logpdf_core
   public :: f_dst_mvnorm_cdf, f_dst_mvnorm_cdf_core
 
   ! additional core features; only exposed in fsml_dst

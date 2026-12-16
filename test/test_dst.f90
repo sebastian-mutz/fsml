@@ -130,7 +130,7 @@ function test_norm(tol) result(status)
                                    1.0_wp,   &
                                    1.0_wp,   &
                                    1.0_wp]
-  real(wp), parameter :: ans(n*3) =                            &
+  real(wp), parameter :: ans(n*4) =                            &
                                   [0.35206532676429952_wp,     &
                                    9.0721654941518695E-002_wp, &
                                    0.33322460289179967_wp,     &
@@ -145,28 +145,45 @@ function test_norm(tol) result(status)
                                    -1.0117346252923198_wp,     &
                                    0.0000000000000000_wp,      &
                                    2.1744897501948799_wp,      &
-                                   2.3263478740409482_wp  ]
+                                   2.3263478740409482_wp,  &
+                                   -1.0439385332046727_wp,  &
+                                   -2.3999591968683929_wp,  &
+                                   -1.0989385332046727_wp,  &
+                                   -2.9189385332046727_wp,  &
+                                   -25.139738533204672_wp]
 
 ! ==== Instructions
   j=0
   status = .true.
+  ! PDF
   do i = 1, n
      j=j+1
      res = fsml_norm_pdf(x(i), mu(i), sigma(i))
      if (abs( res - ans(j) ) .gt. tol) status = .false.
   enddo
+  ! CDF
   do i = 1, n
      j=j+1
      res = fsml_norm_cdf(x(i), mu(i), sigma(i))
      if (abs( res - ans(j) ) .gt. tol) status = .false.
   enddo
+  ! PPF
   do i = 1, n
      j=j+1
      res = fsml_norm_ppf(p(i), mu(i), sigma(i))
      if (abs( res - ans(j) ) .gt. tol) status = .false.
   enddo
+  ! PDF logscale
+  do i = 1, n
+     j=j+1
+     res = fsml_norm_pdf(x(i), mu(i), sigma(i), logscale=.true.)
+     if (abs( res - ans(j) ) .gt. tol) status = .false.
+  enddo
 
 end function test_norm
+
+
+
 
 
 ! ==================================================================== !
@@ -201,7 +218,7 @@ function test_t(tol) result(status)
                                    5.0_wp,   &
                                    10.0_wp,  &
                                    30.0_wp]
-  real(wp), parameter :: ans(n*3) = &
+  real(wp), parameter :: ans(n*4) = &
                                   [0.25464790894703254_wp,    &
                                    5.5900519948967296E-002_wp,&
                                    0.30814100972341979_wp,    &
@@ -216,24 +233,38 @@ function test_t(tol) result(status)
                                    -0.81649658092828759_wp,   &
                                    0.0000000000000000_wp,     &
                                    0.69981206131160434_wp,    &
-                                    2.4572615424403921_wp]
+                                    2.4572615424403921_wp,  &
+                                   -1.3678734371636099_wp,  &
+                                   -2.8841815974516888_wp,  &
+                                   -1.1771977770005548_wp,  &
+                                   -5.3425603880510717_wp,  &
+                                   -15.825204092199032_wp]
 
 ! ==== Instructions
   j = 0
   status = .true.
+  ! PDF
   do i = 1, n
      j = j + 1
      res = fsml_t_pdf(x(i), df(i))
      if (abs( res - ans(j) ) .gt. tol) status = .false.
   enddo
+  ! CDF
   do i = 1, n
      j = j + 1
      res = fsml_t_cdf(x(i), df(i))
      if (abs( res - ans(j) ) .gt. tol) status = .false.
   enddo
+  ! PPF
   do i = 1, n
      j = j + 1
      res = fsml_t_ppf(p(i), df(i))
+     if (abs( res - ans(j) ) .gt. tol) status = .false.
+  enddo
+  ! PDF logscale
+  do i = 1, n
+     j=j+1
+     res = fsml_t_pdf(x(i), df(i), logscale=.true.)
      if (abs( res - ans(j) ) .gt. tol) status = .false.
   enddo
 
@@ -278,7 +309,7 @@ function test_gamma(tol) result(status)
                                    2.0_wp,   &
                                    1.5_wp,   &
                                    1.0_wp]
-  real(wp), parameter :: ans(n*3) = &
+  real(wp), parameter :: ans(n*4) = &
                                   [0.60653065971263342_wp,     &
                                    0.14652511110987343_wp,     &
                                    6.6800942890542642E-002_wp, &
@@ -293,24 +324,38 @@ function test_gamma(tol) result(status)
                                    0.48063938155792130_wp,     &
                                    9.3418177655848922_wp,      &
                                    12.458353319134403_wp,      &
-                                   17.392461335221014_wp]
+                                   17.392461335221014_wp,  &
+                                   -0.5_wp,  &
+                                   -1.9205584583201641_wp,  &
+                                   -2.7060380834112707_wp,  &
+                                   -2.3280888455136631_wp,  &
+                                   -2.1839221587928848_wp]
 
 ! ==== Instructions
   j = 0
   status = .true.
+  ! PDF
   do i = 1, n
      j = j + 1
      res = fsml_gamma_pdf(x(i), alpha(i), beta(i))
      if (abs( res - ans(j) ) .gt. tol) status = .false.
   enddo
+  ! CDF
   do i = 1, n
      j = j + 1
      res = fsml_gamma_cdf(x(i), alpha(i), beta(i))
      if (abs( res - ans(j) ) .gt. tol) status = .false.
   enddo
+  ! PPF
   do i = 1, n
      j = j + 1
      res = fsml_gamma_ppf(p(i), alpha(i), beta(i))
+     if (abs( res - ans(j) ) .gt. tol) status = .false.
+  enddo
+  ! PDF logscale
+  do i = 1, n
+     j=j+1
+     res = fsml_gamma_pdf(x(i), alpha(i), beta(i), logscale=.true.)
      if (abs( res - ans(j) ) .gt. tol) status = .false.
   enddo
 
@@ -349,7 +394,7 @@ function test_exp(tol) result(status)
                                    0.25_wp,  &
                                    1.5_wp,   &
                                    2.0_wp]
-  real(wp), parameter :: ans(n*3) = &
+  real(wp), parameter :: ans(n*4) = &
                                   [0.60653065971263342_wp,     &
                                    0.18393972058572117_wp,     &
                                    0.11809163818525367_wp,     &
@@ -364,24 +409,38 @@ function test_exp(tol) result(status)
                                    0.57536414490565502_wp,     &
                                    2.7725887222372596_wp,      &
                                    0.92419624074575324_wp,     &
-                                   2.3025850929605385_wp]
+                                   2.3025850929605385_wp,  &
+                                   -0.5_wp,  &
+                                   -1.6931471805599453_wp,  &
+                                   -2.1362943611198906_wp,  &
+                                   -7.0945348918918356_wp,  &
+                                   -15.306852819440055_wp]
 
 ! ==== Instructions
   j = 0
   status = .true.
+  ! PDF
   do i = 1, n
      j = j + 1
      res = fsml_exp_pdf(x(i), lambda(i))
      if (abs( res - ans(j) ) .gt. tol) status = .false.
   enddo
+  ! CDF
   do i = 1, n
      j = j + 1
      res = fsml_exp_cdf(x(i), lambda(i))
      if (abs( res - ans(j) ) .gt. tol) status = .false.
   enddo
+  ! PPF
   do i = 1, n
      j = j + 1
      res = fsml_exp_ppf(p(i), lambda(i))
+     if (abs( res - ans(j) ) .gt. tol) status = .false.
+  enddo
+  ! PDF logscale
+  do i = 1, n
+     j=j+1
+     res = fsml_exp_pdf(x(i), lambda(i), logscale=.true.)
      if (abs( res - ans(j) ) .gt. tol) status = .false.
   enddo
 
@@ -420,7 +479,7 @@ function test_chi2(tol) result(status)
                                    4.0_wp,   &
                                    8.0_wp,   &
                                    16.0_wp]
-  real(wp), parameter :: ans(n*3) = &
+  real(wp), parameter :: ans(n*4) = &
                                   [0.43939128946772238_wp,    &
                                    0.18393972058572117_wp,    &
                                    0.10260624827987350_wp,    &
@@ -435,24 +494,38 @@ function test_chi2(tol) result(status)
                                    0.57536414490186871_wp,    &
                                    3.3566939800311957_wp,     &
                                    10.040622904161864_wp,     &
-                                   31.982384930015542_wp]
+                                   31.982384930015542_wp,  &
+                                   -0.82236494292470009_wp,  &
+                                   -1.6931471805599453_wp,  &
+                                   -2.2768564486857902_wp,  &
+                                   -2.3260235664283285_wp,  &
+                                   -2.6759922570289746_wp]
 
 ! ==== Instructions
   j = 0
   status = .true.
+  ! PDF
   do i = 1, n
      j = j + 1
      res = fsml_chi2_pdf(x(i), df(i))
      if (abs( res - ans(j) ) .gt. tol) status = .false.
   enddo
+  ! CDF
   do i = 1, n
      j = j + 1
      res = fsml_chi2_cdf(x(i), df(i))
      if (abs( res - ans(j) ) .gt. tol) status = .false.
   enddo
+  ! PPF
   do i = 1, n
      j = j + 1
      res = fsml_chi2_ppf(p(i), df(i))
+     if (abs( res - ans(j) ) .gt. tol) status = .false.
+  enddo
+  ! PDF logscale
+  do i = 1, n
+     j=j+1
+     res = fsml_chi2_pdf(x(i), df(i), logscale=.true.)
      if (abs( res - ans(j) ) .gt. tol) status = .false.
   enddo
 
@@ -497,7 +570,7 @@ function test_f(tol) result(status)
                                    6.0_wp,   &
                                    12.0_wp,  &
                                    24.0_wp]
-  real(wp), parameter :: ans(n*3) = &
+  real(wp), parameter :: ans(n*4) = &
                                   [0.35777087639996635_wp,    &
                                    0.27885480092693399_wp,    &
                                    0.16030771434147398_wp,    &
@@ -512,24 +585,38 @@ function test_f(tol) result(status)
                                    0.31712059283108829_wp,    &
                                    0.97653639711552387_wp,    &
                                    1.4996214812128983_wp,     &
-                                   2.7379972346352588_wp]
+                                   2.7379972346352588_wp,  &
+                                   -1.0278625075312599_wp,  &
+                                   -1.2770640594149767_wp,  &
+                                   -1.8306600961236111_wp,  &
+                                   -4.3572710962723845_wp,  &
+                                   -10.040085095382709_wp]
 
 ! ==== Instructions
   j = 0
   status = .true.
+  ! PDF
   do i = 1, n
      j = j + 1
      res = fsml_f_pdf(x(i), df1(i), df2(i))
      if (abs( res - ans(j) ) .gt. tol) status = .false.
   enddo
+  ! CDF
   do i = 1, n
      j = j + 1
      res = fsml_f_cdf(x(i), df1(i), df2(i))
      if (abs( res - ans(j) ) .gt. tol) status = .false.
   enddo
+  ! PPF
   do i = 1, n
      j = j + 1
      res = fsml_f_ppf(p(i), df1(i), df2(i))
+     if (abs( res - ans(j) ) .gt. tol) status = .false.
+  enddo
+  ! PDF logscale
+  do i = 1, n
+     j=j+1
+     res = fsml_f_pdf(x(i), df1(i), df2(i), logscale=.true.)
      if (abs( res - ans(j) ) .gt. tol) status = .false.
   enddo
 
@@ -580,7 +667,7 @@ function test_gpd(tol) result(status)
                                    1.5_wp,   &
                                    0.5_wp,   &
                                    1.0_wp]
-  real(wp), parameter :: ans(n*3) = &
+  real(wp), parameter :: ans(n*4) = &
                                   [0.51200000000000001_wp,    &
                                    0.30326532985631671_wp,    &
                                    0.19280329218107004_wp,    &
@@ -595,24 +682,38 @@ function test_gpd(tol) result(status)
                                    0.57536414490356180_wp,    &
                                    0.97087077527906906_wp,    &
                                    2.2434917749851753_wp,     &
-                                   9.9369056851165709_wp]
+                                   9.9369056851165709_wp,  &
+                                   -0.66943065394262927_wp,  &
+                                   -1.1931471805599453_wp,  &
+                                   -1.6460848213235225_wp,  &
+                                   -5.143763581123929_wp,  &
+                                   -5.3030268703625014_wp]
 
 ! ==== Instructions
   j = 0
   status = .true.
+  ! PDF
   do i = 1, n
      j = j + 1
      res = fsml_gpd_pdf(x(i), xi(i), mu(i), sigma(i))
      if (abs( res - ans(j) ) .gt. tol) status = .false.
   enddo
+  ! CDF
   do i = 1, n
      j = j + 1
      res = fsml_gpd_cdf(x(i), xi(i), mu(i), sigma(i))
      if (abs( res - ans(j) ) .gt. tol) status = .false.
   enddo
+  ! PPF
   do i = 1, n
      j = j + 1
      res = fsml_gpd_ppf(p(i), xi(i), mu(i), sigma(i))
+     if (abs( res - ans(j) ) .gt. tol) status = .false.
+  enddo
+ ! PDF logscale
+  do i = 1, n
+     j=j+1
+     res = fsml_gpd_pdf(x(i), xi(i), mu(i), sigma(i), logscale=.true.)
      if (abs( res - ans(j) ) .gt. tol) status = .false.
   enddo
 
@@ -657,7 +758,7 @@ function test_logistic(tol) result(status)
                                    1.5_wp,   &
                                    0.5_wp,   &
                                    1.0_wp]
-  real(wp), parameter :: ans(n*3) = &
+  real(wp), parameter :: ans(n*4) = &
                                   [0.23500371220159449_wp,     &
                                    0.11750185610079725_wp,     &
                                    0.11006067310193580_wp,     &
@@ -672,24 +773,38 @@ function test_logistic(tol) result(status)
                                    -2.1972245773362196_wp,     &
                                    0.0000000000000000_wp,      &
                                    2.0493061443340550_wp,      &
-                                   4.5951198501345889_wp]
+                                   4.5951198501345889_wp,  &
+                                   -1.4481539683602134_wp,  &
+                                   -2.1413011489201587_wp,  &
+                                   -2.2067234915965943_wp,  &
+                                   -6.3086757523476032_wp,  &
+                                   -8.0006708127457915_wp]
 
 ! ==== Instructions
   j = 0
   status = .true.
+  ! PDF
   do i = 1, n
      j = j + 1
      res = fsml_logistic_pdf(x(i), mu(i), scale(i))
      if (abs( res - ans(j) ) .gt. tol) status = .false.
   enddo
+  ! CDF
   do i = 1, n
      j = j + 1
      res = fsml_logistic_cdf(x(i), mu(i), scale(i))
      if (abs( res - ans(j) ) .gt. tol) status = .false.
   enddo
+  ! PPF
   do i = 1, n
      j = j + 1
      res = fsml_logistic_ppf(p(i), mu(i), scale(i))
+     if (abs( res - ans(j) ) .gt. tol) status = .false.
+  enddo
+  ! PDF logscale
+  do i = 1, n
+     j=j+1
+     res = fsml_logistic_pdf(x(i), mu(i), scale(i), logscale=.true.)
      if (abs( res - ans(j) ) .gt. tol) status = .false.
   enddo
 
@@ -740,7 +855,7 @@ function test_llogistic(tol) result(status)
                                    -0.2_wp,  &
                                    0.1_wp,   &
                                    0.3_wp]
-  real(wp), parameter :: ans(n*3) = &
+  real(wp), parameter :: ans(n*4) = &
                                   [0.35709771799815032_wp,     &
                                    0.25000000000000000_wp,     &
                                    8.3972559995355800E-002_wp, &
@@ -755,24 +870,38 @@ function test_llogistic(tol) result(status)
                                    0.33333333333333331_wp,     &
                                    0.81873075307798182_wp,     &
                                    29.839614788042489_wp,      &
-                                   20324872833.094673_wp]
+                                   20324872833.094673_wp,  &
+                                   -1.0297458147741768_wp,  &
+                                   -1.3862943611198906_wp,  &
+                                   -2.4772652002279744_wp,  &
+                                   -4.1569770016901954_wp,  &
+                                   -5.1252578723983621_wp]
 
 ! ==== Instructions
   j = 0
   status = .true.
+  ! PDF
   do i = 1, n
      j = j + 1
      res = fsml_llogistic_pdf(x(i), alpha(i), beta(i), loc(i))
      if (abs( res - ans(j) ) .gt. tol) status = .false.
   enddo
+  ! CDF
   do i = 1, n
      j = j + 1
      res = fsml_llogistic_cdf(x(i), alpha(i), beta(i), loc(i))
      if (abs( res - ans(j) ) .gt. tol) status = .false.
   enddo
+  ! PPF
   do i = 1, n
      j = j + 1
      res = fsml_llogistic_ppf(p(i), alpha(i), beta(i), loc(i))
+     if (abs( res - ans(j) ) .gt. tol) status = .false.
+  enddo
+  ! PDF logscale
+  do i = 1, n
+     j=j+1
+     res = fsml_llogistic_pdf(x(i), alpha(i), beta(i), loc(i), logscale=.true.)
      if (abs( res - ans(j) ) .gt. tol) status = .false.
   enddo
 
@@ -806,7 +935,7 @@ function test_mvnorm(tol) result(status)
                                    1.0_wp,   &
                                   -0.5_wp,   &
                                   -2.0_wp]
-  real(wp), parameter :: ans(n*2) = &
+  real(wp), parameter :: ans(n*3) = &
                                   [0.15915494309189535_wp,  &
                                    0.058549831524319168_wp, &
                                    0.058549831524319168_wp, &
@@ -816,26 +945,33 @@ function test_mvnorm(tol) result(status)
                                    0.70786098173714096_wp,  &
                                    0.13348376433140194_wp,  &
                                    0.21334212592289703_wp,  &
-                                   0.022232563444519644_wp]
+                                   0.022232563444519644_wp,  &
+                                   -1.8378770664093455_wp,  &
+                                   -2.8378770664093455_wp,  &
+                                   -2.8378770664093455_wp,  &
+                                   -2.0878770664093455_wp,  &
+                                   -5.8378770664093455_wp]
 
 ! ==== Instructions
 
-! ---- test PDF
-
   j = 0
   status = .true.
-
+  ! PDF
   do i = 1, n
      j = j + 1
      res = fsml_mvnorm_pdf([x1(i), x2(i)])
      if (abs(res - ans(j)) .gt. tol) status = .false.
   enddo
-
-! ---- test CDF
-
+  ! CDF
   do i = 1, n
      j = j + 1
      res = fsml_mvnorm_cdf([x1(i), x2(i)])
+     if (abs(res - ans(j)) .gt. tol) status = .false.
+  enddo
+  ! PDF logscale
+  do i = 1, n
+     j = j + 1
+     res = fsml_mvnorm_pdf([x1(i), x2(i)], logscale=.true.)
      if (abs(res - ans(j)) .gt. tol) status = .false.
   enddo
 
