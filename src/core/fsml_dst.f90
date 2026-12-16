@@ -65,20 +65,20 @@ contains
 
 ! ==================================================================== !
 ! -------------------------------------------------------------------- !
-impure function f_dst_norm_pdf(x, mu, sigma, inlog) result(fx)
+impure function f_dst_norm_pdf(x, mu, sigma, logscale) result(fx)
 
 ! ==== Description
 !! Impure wrapper function for `f_dst_norm_pdf_core`.
 !! Handles optional arguments and invalid values for arguments.
 
 ! ==== Declarations
-  real(wp), intent(in)           :: x       !! sample position
-  real(wp), intent(in), optional :: mu      !! distribution location (mean)
-  real(wp), intent(in), optional :: sigma   !! distribution dispersion/scale (standard deviation)
-  logical , intent(in), optional :: inlog   !! true returns log densities
-  real(wp)                       :: mu_w    !! final value of mu
-  real(wp)                       :: sigma_w !! final value of sigma
-  logical                        :: inlog_w !! final value of inlog
+  real(wp), intent(in)           :: x          !! sample position
+  real(wp), intent(in), optional :: mu         !! distribution location (mean)
+  real(wp), intent(in), optional :: sigma      !! distribution dispersion/scale (standard deviation)
+  logical , intent(in), optional :: logscale   !! true returns log densities
+  real(wp)                       :: mu_w       !! final value of mu
+  real(wp)                       :: sigma_w    !! final value of sigma
+  logical                        :: logscale_w !! final value of logscale
   real(wp)                       :: fx
 
 ! ==== Instructions
@@ -93,9 +93,9 @@ impure function f_dst_norm_pdf(x, mu, sigma, inlog) result(fx)
   sigma_w = 1.0_wp
   if (present(sigma)) sigma_w = sigma
 
-  ! assume inlog = .false., overwrite if specified
-  inlog_w = .false.
-  if (present(inlog)) inlog_w = inlog
+  ! assume logscale = .false., overwrite if specified
+  logscale_w = .false.
+  if (present(logscale)) logscale_w = logscale
 
   ! check if sigma value is valid
   if (sigma_w .le. 0.0_wp) then
@@ -108,7 +108,7 @@ impure function f_dst_norm_pdf(x, mu, sigma, inlog) result(fx)
 ! ---- compute PDF
 
   ! call pure function to calculate log fx or fx
-  if (inlog_w) then
+  if (logscale_w) then
      fx = f_dst_norm_logpdf_core(x, mu_w, sigma_w)
   else
      fx = f_dst_norm_pdf_core(x, mu_w, sigma_w)
@@ -389,21 +389,21 @@ end function f_dst_norm_ppf_core
 
 ! ==================================================================== !
 ! -------------------------------------------------------------------- !
-impure function f_dst_t_pdf(x, df, mu, sigma, inlog) result(fx)
+impure function f_dst_t_pdf(x, df, mu, sigma, logscale) result(fx)
 
 ! ==== Description
 !! Impure wrapper function for `f_dst_t_pdf_core`.
 !! Handles optional arguments and invalid values for arguments.
 
 ! ==== Declarations
-  real(wp), intent(in)           :: x       !! sample position
-  real(wp), intent(in)           :: df      !! degrees of freedom
-  real(wp), intent(in), optional :: mu      !! distribution location (~mean)
-  real(wp), intent(in), optional :: sigma   !! distribution dispersion/scale (~standard deviation)
-  logical , intent(in), optional :: inlog   !! true returns log densities
-  real(wp)                       :: mu_w    !! final value of mu
-  real(wp)                       :: sigma_w !! final value of sigma
-  logical                        :: inlog_w !! final value of inlog
+  real(wp), intent(in)           :: x          !! sample position
+  real(wp), intent(in)           :: df         !! degrees of freedom
+  real(wp), intent(in), optional :: mu         !! distribution location (~mean)
+  real(wp), intent(in), optional :: sigma      !! distribution dispersion/scale (~std. dev.)
+  logical , intent(in), optional :: logscale   !! true returns log densities
+  real(wp)                       :: mu_w       !! final value of mu
+  real(wp)                       :: sigma_w    !! final value of sigma
+  logical                        :: logscale_w !! final value of logscale
   real(wp)                       :: fx
 
 ! ==== Instructions
@@ -418,9 +418,9 @@ impure function f_dst_t_pdf(x, df, mu, sigma, inlog) result(fx)
   sigma_w = 1.0_wp
   if (present(sigma)) sigma_w = sigma
 
-  ! assume inlog = .false., overwrite if specified
-  inlog_w = .false.
-  if (present(inlog)) inlog_w = inlog
+  ! assume logscale = .false., overwrite if specified
+  logscale_w = .false.
+  if (present(logscale)) logscale_w = logscale
 
   ! check if sigma value is valid
   if (sigma_w .le. 0.0_wp) then
@@ -441,7 +441,7 @@ impure function f_dst_t_pdf(x, df, mu, sigma, inlog) result(fx)
 ! ---- compute PDF
 
   ! call pure function to calculate log fx or fx
-  if (inlog_w) then
+  if (logscale_w) then
      fx = f_dst_t_logpdf_core(x, df, mu_w, sigma_w)
   else
      fx = f_dst_t_pdf_core(x, df, mu_w, sigma_w)
@@ -767,23 +767,23 @@ end function f_dst_t_ppf_core
 
 ! ==================================================================== !
 ! -------------------------------------------------------------------- !
-impure function f_dst_gamma_pdf(x, alpha, beta, loc, inlog) result(fx)
+impure function f_dst_gamma_pdf(x, alpha, beta, loc, logscale) result(fx)
 
 ! ==== Description
 !! Impure wrapper function for `f_dst_gamma_pdf_core`.
 !! Handles optional arguments and invalid values for arguments.
 
 ! ==== Declarations
-  real(wp), intent(in)           :: x       !! sample position
-  real(wp), intent(in), optional :: alpha   !! shape  parameter
-  real(wp), intent(in), optional :: beta    !! scale parameter
-  real(wp), intent(in), optional :: loc     !! location parameter
-  logical , intent(in), optional :: inlog   !! true returns log densities
-  real(wp)                       :: alpha_w !! final value for alpha
-  real(wp)                       :: beta_w  !! final value for beta
-  real(wp)                       :: loc_w   !! final value for loc
-  logical                        :: inlog_w !! final value of inlog
-  real(wp)                       :: z       !! shifted and scaled variable
+  real(wp), intent(in)           :: x          !! sample position
+  real(wp), intent(in), optional :: alpha      !! shape  parameter
+  real(wp), intent(in), optional :: beta       !! scale parameter
+  real(wp), intent(in), optional :: loc        !! location parameter
+  logical , intent(in), optional :: logscale   !! true returns log densities
+  real(wp)                       :: alpha_w    !! final value for alpha
+  real(wp)                       :: beta_w     !! final value for beta
+  real(wp)                       :: loc_w      !! final value for loc
+  logical                        :: logscale_w !! final value of logscale
+  real(wp)                       :: z          !! shifted and scaled variable
   real(wp)                       :: fx
 
 ! ==== Instructions
@@ -802,9 +802,9 @@ impure function f_dst_gamma_pdf(x, alpha, beta, loc, inlog) result(fx)
   loc_w = 0.0_wp
   if (present(loc)) loc_w = loc
 
-  ! assume inlog = .false., overwrite if specified
-  inlog_w = .false.
-  if (present(inlog)) inlog_w = inlog
+  ! assume logscale = .false., overwrite if specified
+  logscale_w = .false.
+  if (present(logscale)) logscale_w = logscale
 
   ! check if alpha value is valid
   if (alpha_w .le. 0.0_wp) then
@@ -825,7 +825,7 @@ impure function f_dst_gamma_pdf(x, alpha, beta, loc, inlog) result(fx)
 ! ---- compute PDF
 
   ! call pure function to calculate log fx or fx
-  if (inlog_w) then
+  if (logscale_w) then
      fx = f_dst_gamma_logpdf_core(x, alpha_w, beta_w, loc_w)
   else
      fx = f_dst_gamma_pdf_core(x, alpha_w, beta_w, loc_w)
@@ -1140,20 +1140,20 @@ end function f_dst_gamma_ppf_core
 
 ! ==================================================================== !
 ! -------------------------------------------------------------------- !
-impure function f_dst_exp_pdf(x, lambda, loc, inlog) result(fx)
+impure function f_dst_exp_pdf(x, lambda, loc, logscale) result(fx)
 
 ! ==== Description
 !! Impure wrapper function for `f_dst_exp_pdf_core`.
 !! Handles optional arguments and invalid values for arguments.
 
 ! ==== Declarations
-  real(wp), intent(in)           :: x        !! sample position
-  real(wp), intent(in), optional :: loc      !! location parameter
-  real(wp), intent(in), optional :: lambda   !! lambda parameter, beta(scale) = 1/lambda = mu/mean
-  logical , intent(in), optional :: inlog    !! true returns log densities
-  real(wp)                       :: loc_w    !! final value for loc
-  real(wp)                       :: lambda_w !! final value for lambda
-  logical                        :: inlog_w  !! final value of inlog
+  real(wp), intent(in)           :: x          !! sample position
+  real(wp), intent(in), optional :: loc        !! location parameter
+  real(wp), intent(in), optional :: lambda     !! lambda parameter, beta(scale) = 1/lambda = mu/mean
+  logical , intent(in), optional :: logscale   !! true returns log densities
+  real(wp)                       :: loc_w      !! final value for loc
+  real(wp)                       :: lambda_w   !! final value for lambda
+  logical                        :: logscale_w !! final value of logscale
   real(wp)                       :: fx
 
 ! ==== Instructions
@@ -1168,9 +1168,9 @@ impure function f_dst_exp_pdf(x, lambda, loc, inlog) result(fx)
   lambda_w = 1.0_wp
   if (present(lambda)) lambda_w = lambda
 
-  ! assume inlog = .false., overwrite if specified
-  inlog_w = .false.
-  if (present(inlog)) inlog_w = inlog
+  ! assume logscale = .false., overwrite if specified
+  logscale_w = .false.
+  if (present(logscale)) logscale_w = logscale
 
   ! check if lambda value is valid
   if (lambda_w .le. 0.0_wp) then
@@ -1183,7 +1183,7 @@ impure function f_dst_exp_pdf(x, lambda, loc, inlog) result(fx)
 ! ---- compute PDF
 
   ! call pure function to calculate log fx or fx
-  if (inlog_w) then
+  if (logscale_w) then
      fx = f_dst_exp_logpdf_core(x, lambda_w, loc_w)
   else
      fx = f_dst_exp_pdf_core(x, lambda_w, loc_w)
@@ -1455,22 +1455,22 @@ end function f_dst_exp_ppf_core
 
 ! ==================================================================== !
 ! -------------------------------------------------------------------- !
-impure function f_dst_chi2_pdf(x, df, loc, scale, inlog) result(fx)
+impure function f_dst_chi2_pdf(x, df, loc, scale, logscale) result(fx)
 
 ! ==== Description
 !! Impure wrapper function for `f_dst_chi2_pdf_core`.
 !! Handles optional arguments and invalid values for arguments.
 
 ! ==== Declarations
-  real(wp), intent(in)           :: x       !! sample position
-  real(wp), intent(in)           :: df      !! degrees of freedom
-  real(wp), intent(in), optional :: loc     !! location parameter
-  real(wp), intent(in), optional :: scale   !! scale parameter
-  logical , intent(in), optional :: inlog    !! true returns log densities
-  real(wp)                       :: loc_w   !! final value for loc
-  real(wp)                       :: scale_w !! final value for scale
-  logical                        :: inlog_w  !! final value of inlog
-  real(wp)                       :: fx      !! resulting PDF value
+  real(wp), intent(in)           :: x          !! sample position
+  real(wp), intent(in)           :: df         !! degrees of freedom
+  real(wp), intent(in), optional :: loc        !! location parameter
+  real(wp), intent(in), optional :: scale      !! scale parameter
+  logical , intent(in), optional :: logscale   !! true returns log densities
+  real(wp)                       :: loc_w      !!  final value for loc
+  real(wp)                       :: scale_w    !! final value for scale
+  logical                        :: logscale_w !! final value of logscale
+  real(wp)                       :: fx         !! resulting PDF value
 
 ! ==== Instructions
 
@@ -1484,9 +1484,9 @@ impure function f_dst_chi2_pdf(x, df, loc, scale, inlog) result(fx)
   scale_w = 1.0_wp
   if (present(scale)) scale_w = scale
 
-  ! assume inlog = .false., overwrite if specified
-  inlog_w = .false.
-  if (present(inlog)) inlog_w = inlog
+  ! assume logscale = .false., overwrite if specified
+  logscale_w = .false.
+  if (present(logscale)) logscale_w = logscale
 
   ! check if scale value is valid
   if (scale_w .le. 0.0_wp) then
@@ -1507,7 +1507,7 @@ impure function f_dst_chi2_pdf(x, df, loc, scale, inlog) result(fx)
 ! ----compute PDF
 
   ! call pure function to calculate log fx or fx
-  if (inlog_w) then
+  if (logscale_w) then
      fx = f_dst_chi2_logpdf_core(x, df, loc_w, scale_w)
   else
      fx = f_dst_chi2_pdf_core(x, df, loc_w, scale_w)
@@ -1813,22 +1813,22 @@ end function f_dst_chi2_ppf_core
 
 ! ==================================================================== !
 ! -------------------------------------------------------------------- !
-impure function f_dst_f_pdf(x, d1, d2, loc, scale, inlog) result(fx)
+impure function f_dst_f_pdf(x, d1, d2, loc, scale, logscale) result(fx)
 
 ! ==== Description
 !! Impure wrapper function for `f_dst_f_pdf_core`.
 !! Handles optional arguments and invalid values for arguments.
 
 ! ==== Declarations
-  real(wp), intent(in)           :: x       !! sample position
-  real(wp), intent(in)           :: d1      !! numerator degrees of freedom
-  real(wp), intent(in)           :: d2      !! denominator degrees of freedom
-  real(wp), intent(in), optional :: loc     !! location parameter
-  real(wp), intent(in), optional :: scale   !! scale parameter
-  logical , intent(in), optional :: inlog    !! true returns log densities
-  real(wp)                       :: loc_w   !! final location
-  real(wp)                       :: scale_w !! final scale
-  logical                        :: inlog_w  !! final value of inlog
+  real(wp), intent(in)           :: x          !! sample position
+  real(wp), intent(in)           :: d1         !! numerator degrees of freedom
+  real(wp), intent(in)           :: d2         !! denominator degrees of freedom
+  real(wp), intent(in), optional :: loc        !! location parameter
+  real(wp), intent(in), optional :: scale      !! scale parameter
+  logical , intent(in), optional :: logscale   !! true returns log densities
+  real(wp)                       :: loc_w      !! final location
+  real(wp)                       :: scale_w    !! final scale
+  logical                        :: logscale_w !! final value of logscale
   real(wp)                       :: fx
 
 ! ==== Instructions
@@ -1843,9 +1843,9 @@ impure function f_dst_f_pdf(x, d1, d2, loc, scale, inlog) result(fx)
   scale_w = 1.0_wp
   if (present(scale)) scale_w = scale
 
-  ! assume inlog = .false., overwrite if specified
-  inlog_w = .false.
-  if (present(inlog)) inlog_w = inlog
+  ! assume logscale = .false., overwrite if specified
+  logscale_w = .false.
+  if (present(logscale)) logscale_w = logscale
 
   ! check if scale value is valid
   if (scale_w .le. 0.0_wp) then
@@ -1874,7 +1874,7 @@ impure function f_dst_f_pdf(x, d1, d2, loc, scale, inlog) result(fx)
 ! ----compute PDF
 
   ! call pure function to calculate log fx or fx
-  if (inlog_w) then
+  if (logscale_w) then
      fx = f_dst_f_logpdf_core(x, d1, d2, loc_w, scale_w)
   else
      fx = f_dst_f_pdf_core(x, d1, d2, loc_w, scale_w)
@@ -2225,21 +2225,21 @@ end function f_dst_f_ppf_core
 
 ! ==================================================================== !
 ! -------------------------------------------------------------------- !
-impure function f_dst_gpd_pdf(x, xi, mu, sigma, inlog) result(fx)
+impure function f_dst_gpd_pdf(x, xi, mu, sigma, logscale) result(fx)
 
 ! ==== Description
 !! Impure wrapper function for `f_dst_gpd_pdf_core`.
 !! Handles optional arguments and invalid values for arguments.
 
 ! ==== Declarations
-  real(wp), intent(in)           :: x       !! sample position
-  real(wp), intent(in)           :: xi      !! distribution shape parameter
-  real(wp), intent(in), optional :: mu      !! distribution location
-  real(wp), intent(in), optional :: sigma   !! distribution dispersion/scale (must be positive)
-  logical , intent(in), optional :: inlog   !! true returns log densities
-  real(wp)                       :: mu_w    !! final value of mu
-  real(wp)                       :: sigma_w !! final value of sigma
-  logical                        :: inlog_w !! final value of inlog
+  real(wp), intent(in)           :: x          !! sample position
+  real(wp), intent(in)           :: xi         !! distribution shape parameter
+  real(wp), intent(in), optional :: mu         !! distribution location
+  real(wp), intent(in), optional :: sigma      !! distribution dispersion/scale (must be positive)
+  logical , intent(in), optional :: logscale   !! true returns log densities
+  real(wp)                       :: mu_w       !! final value of mu
+  real(wp)                       :: sigma_w    !! final value of sigma
+  logical                        :: logscale_w !! final value of logscale
   real(wp)                       :: fx
 
 ! ==== Instructions
@@ -2254,9 +2254,9 @@ impure function f_dst_gpd_pdf(x, xi, mu, sigma, inlog) result(fx)
   sigma_w = 1.0_wp
   if (present(sigma)) sigma_w = sigma
 
-  ! assume inlog = .false., overwrite if specified
-  inlog_w = .false.
-  if (present(inlog)) inlog_w = inlog
+  ! assume logscale = .false., overwrite if specified
+  logscale_w = .false.
+  if (present(logscale)) logscale_w = logscale
 
   ! check if sigma value is valid
   if (sigma_w .le. 0.0_wp) then
@@ -2269,7 +2269,7 @@ impure function f_dst_gpd_pdf(x, xi, mu, sigma, inlog) result(fx)
 ! ---- compute PDF
 
   ! call pure function to calculate log fx or fx
-  if (inlog_w) then
+  if (logscale_w) then
      fx = f_dst_gpd_logpdf_core(x, xi, mu_w, sigma_w)
   else
      fx = f_dst_gpd_pdf_core(x, xi, mu_w, sigma_w)
@@ -2558,20 +2558,20 @@ end function f_dst_gpd_ppf_core
 
 ! ==================================================================== !
 ! -------------------------------------------------------------------- !
-impure function f_dst_logistic_pdf(x, mu, scale, inlog) result(fx)
+impure function f_dst_logistic_pdf(x, mu, scale, logscale) result(fx)
 
 ! ==== Description
 !! Impure wrapper function for `f_dst_logistic_pdf_core`.
 !! Handles optional arguments and invalid values for arguments.
 
 ! ==== Declarations
-  real(wp), intent(in)           :: x       !! sample position
-  real(wp), intent(in), optional :: mu      !! distribution location
-  real(wp), intent(in), optional :: scale   !! distribution scale
-  logical , intent(in), optional :: inlog   !! true returns log densities
-  real(wp)                       :: mu_w    !! final value for mu
-  real(wp)                       :: scale_w !! final value for scale
-  logical                        :: inlog_w !! final value of inlog
+  real(wp), intent(in)           :: x          !! sample position
+  real(wp), intent(in), optional :: mu         !! distribution location
+  real(wp), intent(in), optional :: scale      !! distribution scale
+  logical , intent(in), optional :: logscale   !! true returns log densities
+  real(wp)                       :: mu_w       !! final value for mu
+  real(wp)                       :: scale_w    !! final value for scale
+  logical                        :: logscale_w !! final value of logscale
   real(wp)                       :: fx
 
 ! ==== Instructions
@@ -2586,9 +2586,9 @@ impure function f_dst_logistic_pdf(x, mu, scale, inlog) result(fx)
   scale_w = 1.0_wp
   if (present(scale)) scale_w = scale
 
-  ! assume inlog = .false., overwrite if specified
-  inlog_w = .false.
-  if (present(inlog)) inlog_w = inlog
+  ! assume logscale = .false., overwrite if specified
+  logscale_w = .false.
+  if (present(logscale)) logscale_w = logscale
 
   ! check if scale value is valid
   if (scale_w .le. 0.0_wp) then
@@ -2600,7 +2600,7 @@ impure function f_dst_logistic_pdf(x, mu, scale, inlog) result(fx)
 ! ---- compute PDF
 
   ! call pure function to calculate log fx or fx
-  if (inlog_w) then
+  if (logscale_w) then
      fx = f_dst_logistic_logpdf_core(x, mu_w, scale_w)
   else
      fx = f_dst_logistic_pdf_core(x, mu_w, scale_w)
@@ -2861,22 +2861,22 @@ end function f_dst_logistic_ppf_core
 
 ! ==================================================================== !
 ! -------------------------------------------------------------------- !
-impure function f_dst_llogistic_pdf(x, alpha, beta, loc, inlog) result(fx)
+impure function f_dst_llogistic_pdf(x, alpha, beta, loc, logscale) result(fx)
 
 ! ==== Description
 !! Impure wrapper function for `f_dst_llogistic_pdf_core`.
 !! Handles optional arguments and invalid values for arguments.
 
 ! ==== Declarations
-  real(wp), intent(in)           :: x       !! sample position
-  real(wp), intent(in), optional :: alpha   !! distribution log-scale
-  real(wp), intent(in), optional :: beta    !! distribution shape
-  real(wp), intent(in), optional :: loc     !! distribution log-location
-  logical , intent(in), optional :: inlog   !! true returns log densities
-  real(wp)                       :: loc_w   !! final value for loc
-  real(wp)                       :: alpha_w !! final value for alpha
-  real(wp)                       :: beta_w  !! final value for beta
-  logical                        :: inlog_w !! final value of inlog
+  real(wp), intent(in)           :: x          !! sample position
+  real(wp), intent(in), optional :: alpha      !! distribution log-scale
+  real(wp), intent(in), optional :: beta       !! distribution shape
+  real(wp), intent(in), optional :: loc        !! distribution log-location
+  logical , intent(in), optional :: logscale   !! true returns log densities
+  real(wp)                       :: loc_w      !! final value for loc
+  real(wp)                       :: alpha_w    !! final value for alpha
+  real(wp)                       :: beta_w     !! final value for beta
+  logical                        :: logscale_w !! final value of logscale
   real(wp)                       :: fx
 
 ! ==== Instructions
@@ -2895,9 +2895,9 @@ impure function f_dst_llogistic_pdf(x, alpha, beta, loc, inlog) result(fx)
   loc_w = 0.0_wp
   if (present(loc)) loc_w = loc
 
-  ! assume inlog = .false., overwrite if specified
-  inlog_w = .false.
-  if (present(inlog)) inlog_w = inlog
+  ! assume logscale = .false., overwrite if specified
+  logscale_w = .false.
+  if (present(logscale)) logscale_w = logscale
 
   ! check if alpha and shape values are valid
   if (alpha_w .le. 0.0_wp .or. beta_w .le. 0.0_wp) then
@@ -2915,7 +2915,7 @@ impure function f_dst_llogistic_pdf(x, alpha, beta, loc, inlog) result(fx)
 ! ---- compute PDF
 
   ! call pure function to calculate log fx or fx
-  if (inlog_w) then
+  if (logscale_w) then
      fx = f_dst_llogistic_logpdf_core(x, alpha_w, beta_w, loc_w)
   else
      fx = f_dst_llogistic_pdf_core(x, alpha_w, beta_w, loc_w)
@@ -3191,7 +3191,7 @@ end function f_dst_llogistic_ppf_core
 
 ! ==================================================================== !
 ! -------------------------------------------------------------------- !
-impure function f_dst_mvnorm_pdf(x, mu, sigma, inlog) result(fx)
+impure function f_dst_mvnorm_pdf(x, mu, sigma, logscale) result(fx)
 
 ! ==== Description
 !! Multivariate normal PDF:
@@ -3208,11 +3208,11 @@ impure function f_dst_mvnorm_pdf(x, mu, sigma, inlog) result(fx)
   real(wp), intent(in)           :: x(:)         !! observation vector
   real(wp), intent(in), optional :: mu(:)        !! mean vector
   real(wp), intent(in), optional :: sigma(:,:)   !! covariance matrix
-  logical , intent(in), optional :: inlog        !! true returns log densities
+  logical , intent(in), optional :: logscale     !! true returns log densities
   real(wp)                       :: fx           !! resulting probability density
   real(wp), allocatable          :: mu_w(:)      !! working mean vector
   real(wp), allocatable          :: sigma_w(:,:) !! working covariance matrix
-  logical                        :: inlog_w      !! final value of inlog
+  logical                        :: logscale_w   !! final value of logscale
   real(wp)                       :: tol          !! tolerance for covariance symmetry check
   integer(i4)                    :: n            !! dimension of distribution
   integer(i4)                    :: i            !! loop index
@@ -3308,15 +3308,15 @@ impure function f_dst_mvnorm_pdf(x, mu, sigma, inlog) result(fx)
 
 ! ---- check if log is to be returned
 
-  ! assume inlog = .false., overwrite if specified
-  inlog_w = .false.
-  if (present(inlog)) inlog_w = inlog
+  ! assume logscale = .false., overwrite if specified
+  logscale_w = .false.
+  if (present(logscale)) logscale_w = logscale
 
 
 ! ---- calculate PDF
 
   ! call pure function to calculate log fx or fx
-  if (inlog_w) then
+  if (logscale_w) then
      fx = f_dst_mvnorm_logpdf_core(x, mu_w, sigma_w)
   else
      fx = f_dst_mvnorm_pdf_core(x, mu_w, sigma_w)
