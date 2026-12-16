@@ -8,6 +8,7 @@ The following has changed since the last release (v0.1.0):
 :warning: *Warning*: Minor changes to API and procedure names:
 
 - [x] API changes for 2D regression slope to avoid ambiguity: `fsml_trend` => `fsml_slope`. Docs are updated accordingly. ([2659da3](https://github.com/sebastian-mutz/fsml/commit/2659da31312f99ccc1ff927c041bd0f1b51826d5), [75e895d](https://github.com/sebastian-mutz/fsml/commit/75e895d3f4a78bfb40101993f762253bc620816b)) [contributed by @sebastian-mutz]
+- [x] API changes for PDF distribution functions: The optional argument `logscale=.true.` can be passed, so the function calls `*_logpdf_core` procedures and returns log densities. ([11a4f39](https://github.com/sebastian-mutz/fsml/commit/11a4f3923a0f5fddd9d6028068198c20c52448ec), [193c5b3](https://github.com/sebastian-mutz/fsml/commit/193c5b3a806e06caef86ee809ab7a4a076a00521), [28d9818](https://github.com/sebastian-mutz/fsml/commit/28d9818268eba2aec166143e7f5c440ecd3def58), [5966e18](https://github.com/sebastian-mutz/fsml/commit/5966e189fb7db31aa2d9fc18f98ecad975a93c2b)) [contributed by @sebastian-mutz]
 
 
 ### Bug Fixes
@@ -34,7 +35,7 @@ The following has changed since the last release (v0.1.0):
 - [x] Added logistic distribution PDF, CDF, and PPF. ([3f81edb](https://github.com/sebastian-mutz/fsml/commit/3f81edb9e9ecfe48a34a2d4a75115fb909d9cccc), [3ae5c64](https://github.com/sebastian-mutz/fsml/commit/3ae5c6413967e13ff11495414b4d83f26f103453), [a287f34](https://github.com/sebastian-mutz/fsml/commit/a287f34ca90b05c863bb840351e641e5f36cab02), [080bf3b](https://github.com/sebastian-mutz/fsml/commit/080bf3b2f8cc6da3158bcdc05418d3c9792835c7)) [contributed by @sebastian-mutz]
 - [x] Added log-logistic distribution PDF, CDF, and PPF. ([3ad09b9](https://github.com/sebastian-mutz/fsml/commit/3ad09b9107c1aaa6f5d0516491d32a1ac3d7999), [3ae5c64](https://github.com/sebastian-mutz/fsml/commit/3ae5c6413967e13ff11495414b4d83f26f103453), [a287f34](https://github.com/sebastian-mutz/fsml/commit/a287f34ca90b05c863bb840351e641e5f36cab02), [080bf3b](https://github.com/sebastian-mutz/fsml/commit/080bf3b2f8cc6da3158bcdc05418d3c9792835c7)) [contributed by @sebastian-mutz]
 - [x] Added multivariate normal PDF and CDF ([37a62e9](https://github.com/sebastian-mutz/fsml/commit/37a62e9c07890eceb994ead510ff654c66f82874), [4de9d12](https://github.com/sebastian-mutz/fsml/commit/4de9d12dd598884fb7236c66859e97cb7ec4ee30)) [contributed by @sebastian-mutz]
-
+- [x] Added log PDF core functions all distributions; `logscale=.true.` argument will access these core functions and return log densities through regular `fsml_` interfaces. ([11a4f39](https://github.com/sebastian-mutz/fsml/commit/11a4f3923a0f5fddd9d6028068198c20c52448ec), [193c5b3](https://github.com/sebastian-mutz/fsml/commit/193c5b3a806e06caef86ee809ab7a4a076a00521), [28d9818](https://github.com/sebastian-mutz/fsml/commit/28d9818268eba2aec166143e7f5c440ecd3def58), [5966e18](https://github.com/sebastian-mutz/fsml/commit/5966e189fb7db31aa2d9fc18f98ecad975a93c2b), [5966e18](https://github.com/sebastian-mutz/fsml/commit/5966e189fb7db31aa2d9fc18f98ecad975a93c2b)) [contributed by @sebastian-mutz]
 
 #### NLP module
 - [ ] Implemented Lance-Williams algorithm for clustering; more efficient than re-computing Mahalanobis distance [contributed by @sebastian-mutz]
