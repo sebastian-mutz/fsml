@@ -22,6 +22,9 @@ module fsml_nlp
   use :: fsml_dat, only: s_dat_sort
   use :: fsml_sts, only: f_sts_mean_core, f_sts_var_core, f_sts_cov_core
   use :: fsml_lin, only: f_lin_mahalanobis_core
+  use :: fsml_dst, only: f_dst_norm_pdf_core, &
+                         f_dst_gamma_pdf_core, &
+                         f_dst_exp_pdf_core
 
   ! basic options
   implicit none
@@ -627,5 +630,6 @@ pure subroutine s_nlp_hkmeans_core(x, nd, nv, nc, gm, cm, cl, cc, cov, sigma)
                        & cov, sigma, cov_in=cov_h)
 
 end subroutine s_nlp_hkmeans_core
+
 
 end module fsml_nlp

@@ -20,6 +20,7 @@ module fsml_dst
   use :: fsml_err, only: s_err_print, s_err_warn, fsml_error, fsml_warning
   use :: fsml_con, only: c_eps, c_pi, c_bisect_i, c_conv_tol
   use :: fsml_utl, only: f_utl_assign_nan, f_utl_is_nan, &
+                       & f_utl_assign_ninf, f_utl_log1p, &
                        & f_utl_halton, f_utl_genz_integral
 
   ! basic options
@@ -131,6 +132,33 @@ elemental function f_dst_norm_pdf_core(x, mu, sigma) result(fx)
   fx = (1.0_wp / (sigma * sqrt(2.0_wp * c_pi))) * exp( -0.5_wp * (z * z) )
 
 end function f_dst_norm_pdf_core
+
+
+! ==================================================================== !
+! -------------------------------------------------------------------- !
+elemental function f_dst_norm_logpdf_core(x, mu, sigma) result(lfx)
+
+! ==== Description
+!! Log probability density function for normal distribution.
+
+! ==== Declarations
+  real(wp), intent(in) :: x       !! sample position
+  real(wp), intent(in) :: mu      !! distribution location (mean)
+  real(wp), intent(in) :: sigma   !! distribution dispersion/scale (standard deviation)
+  real(wp)             :: z       !! z-score
+  real(wp)             :: lfx
+
+! ==== Instructions
+
+! ---- compute log PDF
+
+  ! compute z-score
+  z = (x - mu) / sigma
+
+  ! calculate log probability/lfx
+  lfx = -0.5_wp * (z * z + log(2.0_wp * c_pi)) - log(sigma)
+
+end function f_dst_norm_logpdf_core
 
 
 ! ==================================================================== !
@@ -427,6 +455,48 @@ elemental function f_dst_t_pdf_core(x, df, mu, sigma) result(fx)
      & (-(df + 1.0_wp) / 2.0_wp)
 
 end function f_dst_t_pdf_core
+
+
+! ==================================================================== !
+! -------------------------------------------------------------------- !
+elemental function f_dst_t_logpdf_core(x, df, mu, sigma) result(lfx)
+
+! ==== Description
+!! Log probability density function for student t distribution.
+
+! ==== Declarations
+  real(wp), intent(in) :: x       !! sample position
+  real(wp), intent(in) :: df      !! degrees of freedom
+  real(wp), intent(in) :: mu      !! distribution location (~mean)
+  real(wp), intent(in) :: sigma   !! distribution dispersion/scale (~standard deviation)
+  real(wp)             :: z       !! z-score
+  real(wp)             :: h       !! half of degrees of freedom
+  real(wp)             :: lg      !! log(gamma(h + 0.5) / gamma(h))
+  real(wp)             :: lfx
+
+! ==== Instructions
+
+! ---- compute log PDF
+
+  ! compute z-score
+  z = (x - mu) / sigma
+
+  ! calculate log of gamma ratio
+  h = 0.5_wp * df
+  if (h .gt. 100.0_wp) then
+     ! use asymptotic series only for large h
+     ! (avoid cancellation of 2 large log gamma values)
+     lg = 0.5_wp * log(h) - 1.0_wp / (8.0_wp * h) &
+        & + 1.0_wp / (192.0_wp * h**3) - 1.0_wp / (640.0_wp * h**5)
+  else
+     lg = log_gamma(h + 0.5_wp) - log_gamma(h)
+  endif
+
+  ! calculate log probability/lfx
+  lfx = lg - 0.5_wp * log(df * c_pi) - log(sigma) &
+      & - 0.5_wp * (df + 1.0_wp) * f_utl_log1p(z * z / df)
+
+end function f_dst_t_logpdf_core
 
 
 ! ==================================================================== !
@@ -767,6 +837,36 @@ end function f_dst_gamma_pdf_core
 
 ! ==================================================================== !
 ! -------------------------------------------------------------------- !
+elemental function f_dst_gamma_logpdf_core(x, alpha, beta, loc) result(lfx)
+
+! ==== Description
+!! Log probability density function for gamma distribution.
+
+! ==== Declarations
+  real(wp), intent(in) :: x       !! sample position
+  real(wp), intent(in) :: alpha   !! shape  parameter
+  real(wp), intent(in) :: beta    !! scale parameter
+  real(wp), intent(in) :: loc     !! location parameter
+  real(wp)             :: z       !! shifted and scaled variable
+  real(wp)             :: lfx
+
+! ==== Instructions
+
+! ---- compute log PDF
+
+  ! calculate log probability/lfx
+  if (x .le. loc) then
+     lfx = f_utl_assign_ninf()
+  else
+     z   = (x - loc) / beta
+     lfx = (alpha - 1.0_wp) * log(z) - z - log_gamma(alpha) - log(beta)
+  endif
+
+end function f_dst_gamma_logpdf_core
+
+
+! ==================================================================== !
+! -------------------------------------------------------------------- !
 impure function f_dst_gamma_cdf(x, alpha, beta, loc, tail) result(p)
 
 ! ==== Description
@@ -1082,6 +1182,35 @@ end function f_dst_exp_pdf_core
 
 ! ==================================================================== !
 ! -------------------------------------------------------------------- !
+elemental function f_dst_exp_logpdf_core(x, lambda, loc) result(lfx)
+
+! ==== Description
+!! Log probability density function for exponential distribution.
+
+! ==== Declarations
+  real(wp), intent(in) :: x        !! sample position
+  real(wp), intent(in) :: loc      !! location parameter
+  real(wp), intent(in) :: lambda   !! lambda parameter, beta(scale) = 1/lambda = mu/mean
+  real(wp)             :: lfx
+
+! ==== Instructions
+
+! ---- compute log PDF
+
+  ! calculate log probability/lfx
+  if (x .lt. loc) then
+     lfx = f_utl_assign_ninf()
+  elseif (lambda .le. 0.0_wp) then
+     lfx = f_utl_assign_ninf()
+  else
+     lfx = log(lambda) - lambda * (x - loc)
+  endif
+
+end function f_dst_exp_logpdf_core
+
+
+! ==================================================================== !
+! -------------------------------------------------------------------- !
 impure function f_dst_exp_cdf(x, lambda, loc, tail) result(p)
 
 ! ==== Description
@@ -1364,6 +1493,36 @@ elemental function f_dst_chi2_pdf_core(x, df, loc, scale) result(fx)
   endif
 
 end function f_dst_chi2_pdf_core
+
+
+! ==================================================================== !
+! -------------------------------------------------------------------- !
+elemental function f_dst_chi2_logpdf_core(x, df, loc, scale) result(lfx)
+
+! ==== Description
+!! Log probability density function for the chi-squared distribution.
+
+! ==== Declarations
+  real(wp), intent(in) :: x       !! sample position
+  real(wp), intent(in) :: df      !! degrees of freedom
+  real(wp), intent(in) :: loc     !! location parameter
+  real(wp), intent(in) :: scale   !! scale parameter
+  real(wp)             :: z       !! standardised variable
+  real(wp)             :: lfx     !! resulting log PDF value
+
+! ==== Instructions
+
+! ---- compute log PDF
+  z = (x - loc) / scale
+  if (z .le. 0.0_wp .or. df .le. 0.0_wp .or. scale .le. 0.0_wp) then
+     lfx = f_utl_assign_ninf()
+  else
+     lfx = (0.5_wp * df - 1.0_wp) * log(z) - 0.5_wp * z &
+         & - 0.5_wp * df * log(2.0_wp) - log_gamma(0.5_wp * df) &
+         & - log(scale)
+  endif
+
+end function f_dst_chi2_logpdf_core
 
 
 ! ==================================================================== !
@@ -1676,7 +1835,7 @@ elemental function f_dst_f_pdf_core(x, d1, d2, loc, scale) result(fx)
   real(wp), intent(in) :: d2      !! denominator degrees of freedom
   real(wp), intent(in) :: loc     !! location parameter
   real(wp), intent(in) :: scale   !! scale parameter
-  real(wp)             :: B       !! beta(0.5*d1, 0.5*d2)
+  real(wp)             :: b       !! beta(0.5*d1, 0.5*d2)
   real(wp)             :: z       !! standardised variable
   real(wp)             :: fx
 
@@ -1696,10 +1855,49 @@ elemental function f_dst_f_pdf_core(x, d1, d2, loc, scale) result(fx)
      fx = 0.0_wp
   else
      fx = sqrt(( (d1 * z) ** d1 * d2 ** d2 ) / &
-       & ( (d1 * z + d2)**(d1 + d2) )) / z / (scale * B)
+       & ( (d1 * z + d2)**(d1 + d2) )) / z / (scale * b)
   endif
 
 end function f_dst_f_pdf_core
+
+
+! ==================================================================== !
+! -------------------------------------------------------------------- !
+elemental function f_dst_f_logpdf_core(x, d1, d2, loc, scale) result(lfx)
+
+! ==== Description
+!! Log probability density function for the F distribution.
+
+! ==== Declarations
+  real(wp), intent(in) :: x       !! sample position
+  real(wp), intent(in) :: d1      !! numerator degrees of freedom
+  real(wp), intent(in) :: d2      !! denominator degrees of freedom
+  real(wp), intent(in) :: loc     !! location parameter
+  real(wp), intent(in) :: scale   !! scale parameter
+  real(wp)             :: lb      !! log(beta(0.5*d1, 0.5*d2))
+  real(wp)             :: z       !! standardised variable
+  real(wp)             :: lfx
+
+! ==== Instructions
+
+! ---- compute log PDF
+
+  ! get z score (standardise)
+  z = (x - loc) / scale
+
+  ! calculate log(beta(0.5*d1, 0.5*d2)) from log gamma functions
+  lb = log_gamma(0.5_wp * d1) + log_gamma(0.5_wp * d2) - &
+     & log_gamma(0.5_wp * d1 + 0.5_wp * d2)
+
+  ! calculate log probability/lfx
+  if (z .le. 0.0_wp) then
+     lfx = f_utl_assign_ninf()
+  else
+     lfx = 0.5_wp * (d1 * log(d1 * z) + d2 * log(d2) - &
+         & (d1 + d2) * log(d1 * z + d2)) - log(z) - log(scale) - lb
+  endif
+
+end function f_dst_f_logpdf_core
 
 
 ! ==================================================================== !
@@ -2052,6 +2250,47 @@ end function f_dst_gpd_pdf_core
 
 ! ==================================================================== !
 ! -------------------------------------------------------------------- !
+elemental function f_dst_gpd_logpdf_core(x, xi, mu, sigma) result(lfx)
+
+! ==== Description
+!! Log probability density function for generalised pareto distribution.
+
+! ==== Declarations
+  real(wp), intent(in) :: x       !! sample position
+  real(wp), intent(in) :: xi      !! distribution shape parameter
+  real(wp), intent(in) :: mu      !! distribution location
+  real(wp), intent(in) :: sigma   !! distribution dispersion/scale (must be positive)
+  real(wp)             :: z       !! z-score
+  real(wp)             :: lfx
+
+! ==== Instructions
+
+! ---- compute log PDF
+
+  ! compute z-score
+  z = (x - mu) / sigma
+
+  ! calculate log probability/lfx
+  if (xi .eq. 0.0_wp) then
+     if (z .lt. 0.0_wp) then
+        lfx = f_utl_assign_ninf()
+     else
+        lfx = -z - log(sigma)
+     endif
+  else
+     if (z .lt. 0.0_wp .or. &
+     &  (xi .lt. 0.0_wp .and. z .gt. -1.0_wp / xi)) then
+        lfx = f_utl_assign_ninf()
+     else
+        lfx = -(1.0_wp / xi + 1.0_wp) * f_utl_log1p(xi * z) - log(sigma)
+     endif
+  endif
+
+end function f_dst_gpd_logpdf_core
+
+
+! ==================================================================== !
+! -------------------------------------------------------------------- !
 impure function f_dst_gpd_cdf(x, xi, mu, sigma, tail) result(p)
 
 ! ==== Description
@@ -2328,6 +2567,31 @@ end function f_dst_logistic_pdf_core
 
 ! ==================================================================== !
 ! -------------------------------------------------------------------- !
+elemental function f_dst_logistic_logpdf_core(x, mu, scale) result(lfx)
+
+! ==== Description
+!! Log probability density function for logistic distribution.
+
+! ==== Declarations
+  real(wp), intent(in) :: x     !! sample position
+  real(wp), intent(in) :: mu    !! distribution location
+  real(wp), intent(in) :: scale !! distribution scale
+  real(wp)             :: z     !! absolute z-score (density is symmetric)
+  real(wp)             :: lfx
+
+! ==== Instructions
+
+  ! compute absolute z-score
+  z = abs((x - mu) / scale)
+
+  ! calculate log probability/lfx
+  lfx = -z - 2.0_wp * f_utl_log1p(exp(-z)) - log(scale)
+
+end function f_dst_logistic_logpdf_core
+
+
+! ==================================================================== !
+! -------------------------------------------------------------------- !
 impure function f_dst_logistic_cdf(x, mu, scale, tail) result(p)
 
 ! ==== Description
@@ -2595,6 +2859,38 @@ elemental function f_dst_llogistic_pdf_core(x, alpha, beta, loc) result(fx)
   fx = (beta / (alpha * x)) * t / (1.0_wp + t)**2
 
 end function f_dst_llogistic_pdf_core
+
+
+! ==================================================================== !
+! -------------------------------------------------------------------- !
+elemental function f_dst_llogistic_logpdf_core(x, alpha, beta, loc) result(lfx)
+
+! ==== Description
+!! Log probability density function for log-logistic distribution.
+
+! ==== Declarations
+  real(wp), intent(in) :: x     !! sample position
+  real(wp), intent(in) :: alpha !! distribution log-scale
+  real(wp), intent(in) :: beta  !! distribution shape
+  real(wp), intent(in) :: loc   !! distribution log-location
+  real(wp)             :: z     !! log-scaled variable
+  real(wp)             :: u     !! absolute transformed variable (density is symmetric in log(x))
+  real(wp)             :: lfx
+
+! ==== Instructions
+
+  ! calculate log probability/lfx
+  if (x .le. 0.0_wp) then
+     lfx = f_utl_assign_ninf()
+  else
+     ! compute transformed variable
+     z = (log(x) - loc) / alpha
+     u = abs(beta * z)
+
+     lfx = log(beta / alpha) - log(x) - u - 2.0_wp * f_utl_log1p(exp(-u))
+  endif
+
+end function f_dst_llogistic_logpdf_core
 
 
 ! ==================================================================== !
@@ -3025,6 +3321,101 @@ pure function f_dst_mvnorm_pdf_core(x, mu, sigma) result(fx)
   fx = exp(log_pdf)
 
 end function f_dst_mvnorm_pdf_core
+
+
+! ==================================================================== !
+! -------------------------------------------------------------------- !
+pure function f_dst_mvnorm_logpdf_core(x, mu, sigma) result(lfx)
+
+! ==== Description
+!! Multivariate normal log PDF:
+!!
+!! Evaluates:
+!!
+!!   log f(x) = -0.5 * (n*log(2*pi) + log(det(sigma))
+!!              + (x-mu)'*inverse(sigma)*(x-mu))
+!!
+!! Solves:
+!!
+!!   L*y = x-mu
+!!
+!! Then:
+!!
+!!   (x-mu)'*inverse(sigma)*(x-mu) = y'y
+!!
+!! The log determinant is calculated from the Cholesky diagonal:
+!!
+!!   log(det(sigma)) = 2*sum(log(L(i,i))).
+!!
+!! The Cholesky factorisation is used to avoid explicitly calculating
+!! the inverse covariance matrix.
+
+! ==== Declarations
+  real(wp), intent(in)    :: x(:)       !! observation vector
+  real(wp), intent(in)    :: mu(:)      !! mean vector
+  real(wp), intent(in)    :: sigma(:,:) !! covariance matrix
+  real(wp)                :: lfx        !! resulting log density
+  real(wp)                :: d(size(x)) !! centered observation vector
+  real(wp)                :: y(size(x)) !! solution of the forward-substitution system
+  real(wp)                :: log_det    !! logarithm of the covariance determinant
+  real(wp), allocatable   :: l(:,:)     !! lower-triangular Cholesky factor
+  type(linalg_state_type) :: state      !! status returned by Cholesky factorisation
+  integer(i4)             :: n          !! distribution dimension
+  integer(i4)             :: i          !! row index for forward substitution
+  integer(i4)             :: j          !! column index for forward substitution
+
+! ==== Instructions
+
+  ! get dimension
+  n = size(x)
+
+  ! calculate anomalies
+  d = x - mu
+
+! ---- Cholesky factorisation
+
+  ! allocate the Cholesky factor
+  allocate(l(n,n))
+
+  ! factorise sigma = L*transpose(L)
+  call cholesky(sigma, l, lower=.true., err=state)
+
+  ! reject covariance matrix that is not positive definite
+  if (state%error()) then
+    lfx = f_utl_assign_nan()
+    return
+  endif
+
+! ---- L*y = d
+
+  ! initialise y for forward-substitution solution
+  y = 0.0_wp
+
+  ! solve L*y = d
+  do i = 1, n
+      ! start with centered observation
+      y(i) = d(i)
+      ! subtract contributions from previously solved components
+      do j = 1, i-1
+          y(i) = y(i) - l(i,j) * y(j)
+      enddo
+      ! divide by diagonal Cholesky element
+      y(i) = y(i) / l(i,i)
+  enddo
+
+  ! calculate log(det(sigma))
+  log_det = 0.0_wp
+
+  do i = 1, n
+     log_det = log_det + 2.0_wp * log(l(i,i))
+  enddo
+
+  ! calculate the log-density
+  lfx = -0.5_wp * ( real(n,wp) * &
+      & log( 2.0_wp * c_pi ) + &
+      & log_det + dot_product(y,y) )
+
+end function f_dst_mvnorm_logpdf_core
 
 
 ! ==================================================================== !

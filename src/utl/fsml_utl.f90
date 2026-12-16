@@ -15,7 +15,10 @@ module fsml_utl
 !! Utilities/helper module.
 
   ! load modules
-  use :: fsml_ini, only: wp, i4, ieee_quiet_nan, ieee_is_nan, ieee_value, chol
+  use :: fsml_ini, only: wp, i4, &
+                       & ieee_quiet_nan, ieee_is_nan, &
+                       & ieee_value, ieee_negative_inf, &
+                       & chol
 
   ! basic options
   implicit none
@@ -24,11 +27,12 @@ module fsml_utl
   ! solvers
   public :: s_utl_cholesky_solve
   ! dst support procedures
-  public :: f_utl_genz_integral, f_utl_halton, f_utl_radical_inv, f_utl_prime
+  public :: f_utl_genz_integral, f_utl_halton, f_utl_radical_inv, f_utl_prime, &
+          & f_utl_log1p
   ! public procedures for data type conversion
   public :: f_utl_r2c, f_utl_i2c, f_utl_c2r
-  ! NaN handling
-  public :: f_utl_assign_nan, f_utl_is_nan
+  ! NaN handling and similar
+  public :: f_utl_assign_nan, f_utl_is_nan, f_utl_assign_ninf
 
 contains
 
@@ -390,6 +394,55 @@ pure function f_utl_is_nan(x) result(res)
 
 end function f_utl_is_nan
 
+
+! ==================================================================== !
+! -------------------------------------------------------------------- !
+pure elemental function f_utl_assign_ninf() result(x)
+
+! ==== Description
+!! Return negative infinity.
+
+! ==== Declarations
+  real(wp) :: x
+
+! ==== Instructions
+  x = ieee_value(0.0_wp, ieee_negative_inf)
+
+end function f_utl_assign_ninf
+
+
+! ==================================================================== !
+! -------------------------------------------------------------------- !
+pure elemental function f_utl_log1p(x) result(fx)
+
+! ==== Description
+!! Computes log(1 + x) accurately for small |x|.
+!! Uses the identity log(1+x) = x * log(w) / (w - 1), w = 1 + x,
+!! which cancels the rounding error made when forming w.
+
+! ==== Declarations
+  real(wp), intent(in) :: x   !! argument (x >= -1)
+  real(wp)             :: w   !! 1 + x
+  real(wp)             :: fx
+
+! ==== Instructions
+
+  if (x .lt. -1.0_wp) then
+     fx = ieee_value(0.0_wp, ieee_quiet_nan)
+  elseif (x .eq. -1.0_wp) then
+     fx = ieee_value(0.0_wp, ieee_negative_inf)
+  elseif (x .gt. huge(1.0_wp)) then
+     fx = x
+  else
+     w = 1.0_wp + x
+     if (w .eq. 1.0_wp) then
+        fx = x
+     else
+        fx = log(w) * x / (w - 1.0_wp)
+     endif
+  endif
+
+end function f_utl_log1p
 
 
 end module fsml_utl

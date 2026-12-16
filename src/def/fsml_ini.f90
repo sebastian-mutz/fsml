@@ -19,7 +19,8 @@ module fsml_ini
                               & input_unit, output_unit, error_unit
   ! load module for handling NaNs
   use, intrinsic :: ieee_arithmetic, only: ieee_is_nan, ieee_quiet_nan, &
-                                         & ieee_value, ieee_is_finite
+                                         & ieee_value , ieee_is_finite, &
+                                         & ieee_negative_inf
   ! load stblib procedures for linear algebra
   use :: stdlib_linalg, only: eigh, chol, cholesky, linalg_state_type
   ! load stdlib procedures for ansi terminal colours
@@ -33,7 +34,7 @@ module fsml_ini
 
   ! declare public
   public :: hp, qp, dp, sp, wp, i4, i8
-  public :: ieee_value, ieee_is_finite, ieee_quiet_nan, ieee_is_nan
+  public :: ieee_value, ieee_is_finite, ieee_quiet_nan, ieee_is_nan, ieee_negative_inf
   public :: std_i, std_o, std_e, std_rw
   public :: eigh, chol, cholesky, linalg_state_type
   ! public :: fg_color_cyan, fg_color_blue, fg_color_magenta, &
