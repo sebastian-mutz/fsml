@@ -45,10 +45,10 @@ impure subroutine s_nlp_hclust(x, nd, nv, nc, gm, cm, cl, cc, cov, sigma)
 !! Impure wrapper procedure for `s_nlp_hclust_core`.
 
 ! ==== Declarations
-  real(wp)   , intent(in)  :: x(nd, nv)  !! input data matrix (samples, variables)
   integer(i4), intent(in)  :: nd         !! number of data points
   integer(i4), intent(in)  :: nv         !! number of variables
   integer(i4), intent(in)  :: nc         !! number of clusters (target)
+  real(wp)   , intent(in)  :: x(nd, nv)  !! input data matrix (samples, variables)
   real(wp)   , intent(out) :: gm(nv)     !! global means for each variable
   real(wp)   , intent(out) :: cm(nv,nc)  !! cluster centroids
   integer(i4), intent(out) :: cl(nd)     !! cluster assignments for each data point
@@ -142,10 +142,10 @@ pure subroutine s_nlp_hclust_core(x, nd, nv, nc, gm, cm, cl, cc, cov, sigma)
 !! TODO: Implement distance switch and L-W algorithm + approx. distance updates.
 
 ! ==== Declarations
-  real(wp)   , intent(in)  :: x(nd, nv)       !! input data matrix (samples, variables)
   integer(i4), intent(in)  :: nd              !! number of data points
   integer(i4), intent(in)  :: nv              !! number of variables
   integer(i4), intent(in)  :: nc              !! number of clusters (target)
+  real(wp)   , intent(in)  :: x(nd, nv)       !! input data matrix (samples, variables)
   real(wp)   , intent(out) :: gm(nv)          !! global means for each variable
   real(wp)   , intent(out) :: cm(nv,nc)       !! cluster centroids
   integer(i4), intent(out) :: cl(nd)          !! cluster assignments for each data point
@@ -268,10 +268,10 @@ impure subroutine s_nlp_kmeans(x, nd, nv, nc, cm_in, gm, cm, cl, cc, &
 !! Impure wrapper procedure for `s_nlp_kmeans_core`.
 
 ! ==== Declarations
-  real(wp)   , intent(in)            :: x(nd, nv)      !! raw data (samples, variables)
   integer(i4), intent(in)            :: nd             !! number of data points
   integer(i4), intent(in)            :: nv             !! number of variables
   integer(i4), intent(in)            :: nc             !! number of clusters
+  real(wp)   , intent(in)            :: x(nd, nv)      !! raw data (samples, variables)
   real(wp)   , intent(in)            :: cm_in(nv,nc)   !! initial centroids (raw, not standardised)
   real(wp)   , intent(out)           :: cm(nv, nc)     !! centroids (refined, standardised)
   real(wp)   , intent(out)           :: gm(nv)         !! global means
@@ -368,10 +368,10 @@ pure subroutine s_nlp_kmeans_core(x, nd, nv, nc, cm_in, gm, &
 !! potential performance bottlenecks.
 
 ! ==== Declarations
-  real(wp)   , intent(in)            :: x(nd, nv)               !! raw data (samples, variables)
   integer(i4), intent(in)            :: nd                      !! number of data points
   integer(i4), intent(in)            :: nv                      !! number of variables
   integer(i4), intent(in)            :: nc                      !! number of clusters
+  real(wp)   , intent(in)            :: x(nd, nv)               !! raw data (samples, variables)
   real(wp)   , intent(in)            :: cm_in(nv, nc)           !! initial centroids (raw, not standardised)
   real(wp)   , intent(out)           :: cm(nv, nc)              !! centroids (refined, standardised)
   real(wp)   , intent(out)           :: gm(nv)                  !! global means
@@ -512,10 +512,10 @@ impure subroutine s_nlp_hkmeans(x, nd, nv, nc, gm, cm, cl, cc, cov, sigma)
 !! Impure wrapper procedure for `s_nlp_hkmeans_core`.
 
 ! ==== Declarations
-  real(wp)   , intent(in)  :: x(nd, nv)     !! input data matrix (samples, variables)
   integer(i4), intent(in)  :: nd            !! number of data points
   integer(i4), intent(in)  :: nv            !! number of variables
   integer(i4), intent(in)  :: nc            !! number of clusters (target)
+  real(wp)   , intent(in)  :: x(nd, nv)     !! input data matrix (samples, variables)
   real(wp)   , intent(out) :: gm(nv)        !! global means for each variable
   real(wp)   , intent(out) :: cm(nv,nc)     !! cluster centroids
   integer(i4), intent(out) :: cl(nd)        !! cluster assignments for each data point
@@ -607,10 +607,10 @@ pure subroutine s_nlp_hkmeans_core(x, nd, nv, nc, gm, cm, cl, cc, cov, sigma)
 !! covariance matrix to kmeans cluster procedure for refinement.
 
 ! ==== Declarations
-  real(wp)   , intent(in)  :: x(nd, nv)     !! input data matrix (samples, variables)
   integer(i4), intent(in)  :: nd            !! number of data points
   integer(i4), intent(in)  :: nv            !! number of variables
   integer(i4), intent(in)  :: nc            !! number of clusters (target)
+  real(wp)   , intent(in)  :: x(nd, nv)     !! input data matrix (samples, variables)
   real(wp)   , intent(out) :: gm(nv)        !! global means for each variable
   real(wp)   , intent(out) :: cm(nv,nc)     !! cluster centroids
   integer(i4), intent(out) :: cl(nd)        !! cluster assignments for each data point

@@ -37,7 +37,7 @@ module fsml_err
                                   & dimensions. Returning NaN/sentinel.",&
                                   & "Passed array has invalid&
                                   & size. Returning NaN/sentinel.",&
-                                  & "Passed variable contain invalid&
+                                  & "Passed variable contains invalid&
                                   & value(s). Returning NaN/sentinel."]
   ! warning messages
   character(len=128), parameter :: fsml_warning(1) = [ character(len=128) :: &
